@@ -2,6 +2,10 @@
 
 Checked against the live site (https://thirdeyeevents.com) on 23 October 2026, at 360×800, 390×844, 768×1024 and 1440×900.
 
+> Update 2026-12-19: Phase 01 expanded the site to 98 routes. The final local
+> build re-probed **98/98 clean** at the same four viewports, 0 failures,
+> 0 warnings. The figures below are the original 2026-10-22 live audit.
+
 ## Verdict
 
 **76 / 76 routes pass.** 304 route × viewport combinations, 0 failures, 0 warnings.

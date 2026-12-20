@@ -2,19 +2,33 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import { destinations } from "../data/destinations";
+import { serviceCategories } from "../data/serviceStructure";
 
 const title = "Start a Conversation | Third Eye Events";
 const description =
-  "Begin a conversation with Third Eye Events — Vedic luxury weddings, destination celebrations, signature experiences, IP Events partnerships and production facilitation.";
+  "Begin a conversation with Third Eye Events — weddings, corporate events, annual functions, signature experiences, IP Events partnerships and production facilitation.";
 
-const eventTypes = [
-  "Vedic Wedding",
-  "Destination Wedding",
-  "Wedding Concept / Experience",
-  "Signature Entry",
-  "IP Events / Brand Platform",
-  "Production Facilitation",
-  "Cultural / Other",
+// Keep the qualification step aligned with the live IA. The `key` values are
+// stable slugs so service CTAs can prefill the form with /contact/?type=<key>.
+const eventGroups = [
+  ...serviceCategories.map((category) => ({
+    label: category.name,
+    options: [
+      { value: category.name, key: category.id },
+      ...category.subsections.map((service) => ({
+        value: `${category.name} — ${service.name}`,
+        key: service.slug,
+      })),
+    ],
+  })),
+  {
+    label: "Other interests",
+    options: [
+      { value: "IP Events / Brand Platform", key: "ip-events" },
+      { value: "Film & Content Production", key: "production" },
+      { value: "Cultural / Other", key: "other" },
+    ],
+  },
 ];
 
 const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
@@ -46,9 +60,19 @@ const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
 
         <label class="field reveal" style="--reveal-delay: 200ms; grid-column: span 4">
           <span class="field-label">Event type</span>
-          <select name="event_type" required>
+          <select id="event-type" name="event_type" required>
             <option value="" disabled selected>Select the type of celebration</option>
-            {eventTypes.map((t) => <option value={t}>{t}</option>)}
+            {
+              eventGroups.map((group) => (
+                <optgroup label={group.label}>
+                  {group.options.map((option) => (
+                    <option value={option.value} data-key={option.key}>
+                      {option.value}
+                    </option>
+                  ))}
+                </optgroup>
+              ))
+            }
           </select>
         </label>
         <label class="field reveal" style="--reveal-delay: 260ms; grid-column: span 4">
@@ -231,6 +255,29 @@ const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
   };
   const mailto = `hello@thirdeyeevents.com`;
 
+  declare global {
+    interface Window {
+      gtag?: (...args: unknown[]) => void;
+    }
+  }
+
+  const track = (name: string, params: Record<string, string | number> = {}) => {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", name, { page_path: location.pathname, ...params });
+    }
+  };
+
+  /** Service CTAs carry a stable ?type=<key>; match it without guessing. */
+  function initPrefill() {
+    const select = document.getElementById("event-type") as HTMLSelectElement | null;
+    const requested = new URLSearchParams(location.search).get("type")?.trim().toLowerCase();
+    if (!select || !requested) return;
+    const option = Array.from(select.options).find(
+      (o) => o.dataset.key?.toLowerCase() === requested || o.value.toLowerCase() === requested,
+    );
+    if (option) select.value = option.value;
+  }
+
   function initForm() {
     const form = document.querySelector<HTMLFormElement>("form[data-enhanced]");
     const status = document.querySelector<HTMLElement>(".form-status");
@@ -244,6 +291,14 @@ const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
       status.classList.toggle("is-error", isError);
     };
 
+    // First meaningful interaction, not every keystroke.
+    const markFormStart = () => {
+      if (form.dataset.startTracked) return;
+      form.dataset.startTracked = "1";
+      track("form_start", { form_name: "enquiry" });
+    };
+    form.addEventListener("focusin", markFormStart, { once: true });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!button || button.disabled) return;
@@ -252,6 +307,11 @@ const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
       button.disabled = true;
       button.textContent = "Sending…";
       setStatus("");
+
+      // Native form posts never reach this handler; the PRG result page
+      // reports generate_lead in initResult() instead.
+      markFormStart();
+      const eventType = (form.elements.namedItem("event_type") as HTMLSelectElement | null)?.value ?? "";
 
       try {
         const res = await fetch(form.action, {
@@ -263,12 +323,14 @@ const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
         if (res.headers.get("content-type")?.includes("application/json")) {
           const data = await res.json() as { ok: boolean; error?: string };
           if (data.ok) {
+            track("generate_lead", { form_name: "enquiry", event_type: eventType });
             setStatus("Received. We will reach out personally.");
             form.reset();
             return;
           }
           if (data.error) errorKey = data.error;
         } else if (res.ok) {
+          track("generate_lead", { form_name: "enquiry", event_type: eventType });
           setStatus("Received. We will reach out personally.");
           form.reset();
           return;
@@ -294,6 +356,7 @@ const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
 
     const key = params.get("error") ?? "network";
     if (params.has("sent")) {
+      track("generate_lead", { form_name: "enquiry", source: "native_post" });
       status.textContent = "Received. We will reach out personally.";
     } else {
       status.classList.add("is-error");
@@ -354,6 +417,7 @@ const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
     }
   }
 
+  document.addEventListener("astro:page-load", initPrefill);
   document.addEventListener("astro:page-load", initForm);
   document.addEventListener("astro:page-load", initResult);
   document.addEventListener("astro:page-load", () => { void mountTurnstile(); });

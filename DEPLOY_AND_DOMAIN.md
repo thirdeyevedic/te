@@ -140,7 +140,15 @@ real routing.
       `ExperienceImage.astro` (266 images; ~75% smaller phone payload).
       Verified: `mobile-probe.mjs` **76/76 routes clean at 360×800, 390×844,
       768×1024 and 1440×900** (0 failures, 0 warnings), desktop audit stays
-      75/76, GA/CSP/entry-media probes green on live.
+      75/76, GA/CSP/entry-media probes green on live. Phase 01 final local
+      build re-probed **98/98 routes clean** at the same four viewports
+      (0 failures, 0 warnings), with 0 broken internal links.
+- [x] **Growth + CSP-safe deploy — done 2026-12-20.** Final build deployed to
+      `d8e551de.third-eye-events.pages.dev` and serving on apex/www/pages.dev.
+      `astro.config.mjs` sets `vite.build.assetsInlineLimit: 0` so Astro
+      ClientRouter never re-executes inline module scripts through a
+      `data:` URL; the CSP remains strict. Live checks: growth 15/15, GA/CSP
+      12/12, zero console errors, redirects 301, 98 routes.
 
 ### Verified state (2026-10-22)
 
@@ -161,6 +169,12 @@ real routing.
   list/PATCH/DELETE all verified live.
 - CSP smoke test: 6/6 routes, zero violations. Media probe: 15/15 on both
   local and live.
+- Growth finalisation (2026-12-19, local only — not deployed): contact
+  `event_type` now follows the live three-category IA with `?type=` prefill;
+  CTAs are category-aware and carry `data-cta`; GA4 adds `cta_click`,
+  `form_start`, `generate_lead` (no PII) and intro exit events; the intro is
+  skipped on repeat views in a session. Verified with 15/15 growth-probe,
+  98/98 mobile-probe, 19/19 targeted spacing probes and 0 broken links.
 
 ---
 

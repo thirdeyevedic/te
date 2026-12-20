@@ -173,6 +173,7 @@ const webPage = {
         interface Window {
           gtag?: (...args: unknown[]) => void;
           __teGa?: { firstDone: boolean; listening: boolean };
+          __teCtaGa?: { listening: boolean };
         }
       }
 
@@ -217,6 +218,23 @@ const webPage = {
               page_title: document.title,
             });
           }
+        });
+      }
+
+      /* High-intent CTA clicks. Delegated once per tab so ClientRouter swaps
+         cannot stack listeners; no form values or personal data are sent. */
+      const ctaState = (window.__teCtaGa ??= { listening: false });
+      if (!ctaState.listening) {
+        ctaState.listening = true;
+        document.addEventListener("click", (event) => {
+          if (!(event.target instanceof Element)) return;
+          const link = event.target.closest<HTMLAnchorElement>("a[data-cta]");
+          if (!link || typeof window.gtag !== "function") return;
+          window.gtag("event", "cta_click", {
+            cta_position: link.dataset.cta ?? "unknown",
+            cta_label: link.dataset.ctaLabel ?? link.textContent?.trim().slice(0, 80) ?? "",
+            page_path: `${location.pathname}${location.search}`,
+          });
         });
       }
 

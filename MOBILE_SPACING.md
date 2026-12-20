@@ -2,6 +2,11 @@
 
 Checked at **390×844** against a local build of `c35bdd0`, then re-measured live on thirdeyeevents.com. The measurement is new: `spacing-probe.mjs` walks text-node and media rects to find where content actually paints, then reports the empty band between consecutive sections. No existing gate measured this, which is why the site passed every check while reading as broken on a phone.
 
+> Update 2026-12-19: Phase 01 expanded the site to 98 routes. The changed
+> groups (`/contact/`, `/corporate-events/*`, `/annual-functions/*`) were
+> re-measured **19/19 clean**: gap>240: 0, pad>35%: 0, reveal-hidden: 0,
+> errors: 0. The figures below are the original audit.
+
 ## Verdict
 
 **76 / 76 routes pass.** No empty band exceeds 231px (was 581), no route spends more than 29% of its height on section padding (was 39%), and no route got taller.

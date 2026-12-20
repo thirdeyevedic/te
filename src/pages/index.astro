@@ -9,10 +9,11 @@ import { getVenuesByCountry } from "../data/venues";
 import { signatureEntries } from "../data/signatureEntries";
 import { ipEvents } from "../data/ipEvents";
 import { productionNetwork } from "../data/production";
+import { serviceCategories } from "../data/serviceStructure";
 
-const title = "Third Eye Events — Vedic Luxury Weddings, Experiences & Execution";
+const title = "Third Eye Events — Weddings, Corporate Events & Annual Functions";
 const description =
-  "Third Eye Events is a multi-domain experience and execution powerhouse — Vedic luxury weddings, destination weddings across six worlds, owned IP Events and production facilitation. You dream it. We bring it to life—with trust.";
+  "Third Eye Events is a multi-domain experience and execution powerhouse — Vedic luxury weddings, corporate events, annual functions, destination weddings, owned IP Events and production facilitation. You dream it. We bring it to life—with trust.";
 
 const heroImage = "/images/hero-cinematic.jpg";
 ---
@@ -25,7 +26,7 @@ const heroImage = "/images/hero-cinematic.jpg";
     <div class="hero__visual" aria-hidden="true">
       <ExperienceImage
         src={heroImage}
-        alt="Third Eye Events spiritual luxury wedding hero"
+        alt="Hero background: cinematic spiritual luxury wedding aesthetic — illuminated heritage architecture at night, representing trust and divine union"
         fill
         eager
         position="50% 74%"
@@ -39,7 +40,7 @@ const heroImage = "/images/hero-cinematic.jpg";
         You dream it.<br />We bring it to life—with trust.
       </p>
       <div class="hero__actions reveal" style="--reveal-delay: 450ms">
-        <a class="btn btn--solid" href="#weddings">Explore</a>
+        <a class="btn btn--solid" href="#services">Explore</a>
         <a class="btn btn--ghost" href="/about/">Discover Third Eye</a>
       </div>
     </div>
@@ -57,6 +58,42 @@ const heroImage = "/images/hero-cinematic.jpg";
         <span class="transition__accent">We create experiences that carry meaning.</span>
       </p>
       <span class="transition__rule reveal" style="--reveal-delay: 300ms" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- OUR SERVICES — the three primary categories, before any single deep-dive -->
+  <section class="section home-services" id="services" aria-labelledby="home-services-title">
+    <div class="container">
+      <p class="eyebrow reveal">Our Services</p>
+      <h2 class="display section__title reveal" style="--reveal-delay: 100ms" id="home-services-title">
+        Three worlds.<br />One standard of execution.
+      </h2>
+      <p class="statement measure reveal" style="--reveal-delay: 180ms">
+        Weddings, corporate events and annual functions — each with its own discipline, delivered by one
+        accountable team.
+      </p>
+    </div>
+    <div class="container svc-home-grid">
+      {
+        serviceCategories.map((c, i) => (
+          <a
+            class="svc-home-card ph ph--imaged reveal"
+            href={c.href}
+            style={`--reveal-delay: ${i * 120}ms`}
+          >
+            <ExperienceImage
+              src={c.heroImage}
+              alt={`${c.name} — ${c.statement}`}
+              fill
+            />
+            <span class="ph__scrim" aria-hidden="true" />
+            <span class="microcopy svc-home-card__num">0{i + 1}</span>
+            <span class="display svc-home-card__name">{c.name}</span>
+            <span class="svc-home-card__line">{c.statement}</span>
+            <span class="link-line">Explore {c.name}</span>
+          </a>
+        ))
+      }
     </div>
   </section>
 
@@ -165,7 +202,7 @@ const heroImage = "/images/hero-cinematic.jpg";
                   <b>{v.concept}</b>
                 ))}
               </span>
-              <span class="dcard__cta link-line">Enter Experience →</span>
+              <span class="dcard__cta link-line">Enter Experience</span>
             </a>
           </li>
         ))
@@ -463,6 +500,55 @@ const heroImage = "/images/hero-cinematic.jpg";
       margin-block: 1.2rem 3rem;
     }
 
+    /* ---------- Our services — three primary categories ---------- */
+    .svc-home-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 56em) {
+      .svc-home-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .svc-home-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-height: clamp(18rem, 42vh, 26rem);
+      padding: 1.75rem;
+      border: 1px solid transparent;
+      transition: border-color var(--dur-standard) ease;
+    }
+
+    /* Stacked column: size off width, never device height (see global guidance). */
+    @media (max-width: 47.99em) {
+      .svc-home-card {
+        min-height: clamp(13rem, 68vw, 17rem);
+      }
+    }
+
+    .svc-home-card:hover,
+    .svc-home-card:focus-visible {
+      border-color: var(--color-gold);
+      box-shadow: 0 0 30px rgba(184, 155, 94, 0.1);
+    }
+
+    .svc-home-card__num {
+      order: -1;
+    }
+
+    .svc-home-card__name {
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      margin-block-start: auto;
+    }
+
+    .svc-home-card__line {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
     /* ---------- Pathways ---------- */
     .pathways {
       row-gap: 1.25rem;
@@ -498,7 +584,8 @@ const heroImage = "/images/hero-cinematic.jpg";
       }
     }
 
-    .pathway:hover {
+    .pathway:hover,
+.pathway:focus-visible {
       border-color: var(--color-gold);
       box-shadow: 0 0 30px rgba(184, 155, 94, 0.1);
     }
@@ -629,7 +716,8 @@ const heroImage = "/images/hero-cinematic.jpg";
       transition: border-color var(--dur-standard) ease, scale var(--dur-standard) var(--ease-out-expo);
     }
 
-    .dcard__inner:hover {
+    .dcard__inner:hover,
+.dcard__inner:focus-visible {
       border-color: var(--color-gold);
       scale: 1.012;
       box-shadow: 0 0 30px rgba(184, 155, 94, 0.1);
@@ -687,7 +775,8 @@ const heroImage = "/images/hero-cinematic.jpg";
       }
     }
 
-    .sig-card:hover {
+    .sig-card:hover,
+.sig-card:focus-visible {
       border-color: var(--color-agni);
       box-shadow: 0 0 30px rgba(169, 85, 43, 0.12);
     }
@@ -697,7 +786,8 @@ const heroImage = "/images/hero-cinematic.jpg";
       transition: opacity var(--dur-standard) ease;
     }
 
-    .sig-card:hover .link-line {
+    .sig-card:hover .link-line,
+.sig-card:focus-visible .link-line {
       opacity: 1;
     }
 

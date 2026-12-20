@@ -1,0 +1,294 @@
+/**
+ * PHASE 01 — single source of truth for the restructured information architecture.
+ *
+ * The ribbon stays deliberately short (Home / About / Our Services / Blog /
+ * Contact + Get in Touch). Every event service lives in the Our Services
+ * mega-menu, grouped under exactly three primary categories.
+ *
+ * `href` is the canonical destination — existing, approved pages are linked
+ * rather than duplicated. `line` is a one-sentence purpose statement, not
+ * final copy: section-wise content development is Step 05.
+ */
+
+export interface SubService {
+  slug: string;
+  name: string;
+  href: string;
+  line: string;
+  /** Reused only where the existing photograph genuinely depicts the subject. */
+  heroImage?: string;
+  /** Structural outline; wording is developed in Step 05. */
+  covers?: string[];
+  /** Detail carried over from an existing page that was re-homed in Phase 01. */
+  detail?: string;
+  meta?: { label: string; value: string }[];
+  /** True when the destination is an existing, already-built page. */
+  existing?: boolean;
+}
+
+export interface ServiceCategory {
+  id: "weddings" | "corporate-events" | "annual-functions";
+  name: string;
+  eyebrow: string;
+  title: string;
+  statement: string;
+  href: string;
+  intro: string;
+  heroImage?: string;
+  /** Contextual secondary CTA on category pages. */
+  ctaSecondary?: { label: string; href: string };
+  subsections: SubService[];
+}
+
+export const serviceCategories: ServiceCategory[] = [
+  {
+    id: "weddings",
+    name: "Weddings",
+    eyebrow: "Weddings",
+    title: "Every wedding, composed.",
+    statement: "From planning and ritual to design, entertainment and execution.",
+    href: "/weddings/",
+    intro:
+      "The complete wedding experience — held together by one accountable team, from the first plan to the final cue.",
+    heroImage: "/images/weddings/index-hero.jpg",
+    ctaSecondary: { label: "Explore Signature Entries", href: "/weddings/experiences/" },
+    subsections: [
+      {
+        slug: "planning-management",
+        name: "Wedding Planning & Management",
+        href: "/weddings/planning-management/",
+        heroImage: "/images/about/team-vision.jpg",
+        line: "Budgets, timelines, vendors and people — one accountable command.",
+        covers: ["Planning and budgeting", "Vendor coordination", "Timeline management", "On-ground supervision"],
+      },
+      {
+        slug: "destination",
+        name: "Destination Weddings",
+        href: "/weddings/destination/",
+        line: "Different destinations. Different worlds.",
+        existing: true,
+      },
+      {
+        slug: "experiences",
+        name: "Wedding Experiences & Entries",
+        href: "/weddings/experiences/",
+        line: "Signature Entries — the arrival moments that define the wedding before it begins.",
+        covers: ["Entry concepts", "Choreography", "Music and lighting", "Rehearsal and execution"],
+        existing: true,
+      },
+      {
+        slug: "entertainment",
+        name: "Wedding Entertainment",
+        href: "/weddings/entertainment/",
+        heroImage: "/images/ip/concerts-hero.jpg",
+        line: "Music, performance and artists calibrated to the room.",
+        covers: ["Live music", "Artist management", "Performance direction", "Guest experience"],
+      },
+      {
+        slug: "decor-design",
+        name: "Wedding Décor & Design",
+        href: "/weddings/decor-design/",
+        heroImage: "/images/signature/floral-entry-hero.jpg",
+        line: "Spaces composed with meaning — mandaps, florals, light and flow.",
+        covers: ["Concept and mood", "Mandap and stage design", "Florals and lighting", "Guest journey"],
+      },
+      {
+        slug: "production-execution",
+        name: "Wedding Production & Execution",
+        href: "/weddings/production-execution/",
+        heroImage: "/images/ip/index-hero.jpg",
+        line: "Sound, light, stage and show control — the discipline behind the moment.",
+        covers: ["Stage and set", "Sound and lighting", "Technical rehearsals", "Event-day control"],
+      },
+    ],
+  },
+  {
+    id: "corporate-events",
+    name: "Corporate Events",
+    eyebrow: "Corporate Events",
+    title: "Business, made present.",
+    statement: "Conferences, launches, celebrations and exhibitions — executed with precision.",
+    href: "/corporate-events/",
+    intro:
+      "Commercial and institutional events built around a clear objective — audience, message, moment and measurable delivery.",
+    heroImage: "/images/ip/index-hero.jpg",
+    ctaSecondary: { label: "Explore Production", href: "/production/" },
+    subsections: [
+      {
+        slug: "conferences-meetings",
+        name: "Conferences & Meetings",
+        href: "/corporate-events/conferences-meetings/",
+        heroImage: "/images/ip/exhibitions-hero.jpg",
+        line: "Agenda, stage, AV and delegate experience in one system.",
+        covers: ["Agenda design", "Stage and AV", "Delegate experience", "On-ground management"],
+      },
+      {
+        slug: "product-launches",
+        name: "Product Launches",
+        href: "/corporate-events/product-launches/",
+        line: "Commercial and automobile launches staged as products, not decoration.",
+        heroImage: "/images/ip/automotive-hero.jpg",
+        detail:
+          "Launch environments and motoring spectacles built with mechanical precision — vehicles presented as protagonists.",
+        meta: [
+          { label: "Focus", value: "Product drama · engineering storytelling" },
+          { label: "Format", value: "Launch nights · track experiences · concours formats" },
+          { label: "Audience", value: "Brands · enthusiasts · press" },
+          { label: "Scale", value: "Single marque → multi-brand festival" },
+        ],
+        covers: ["Launch concept", "Reveal choreography", "Press and audience flow", "Technical production"],
+      },
+      {
+        slug: "corporate-celebrations",
+        name: "Corporate Celebrations",
+        href: "/corporate-events/corporate-celebrations/",
+        heroImage: "/images/ip/fashion-hero.jpg",
+        line: "Milestones, teams and culture — celebrated with intent.",
+        covers: ["Theme and format", "Entertainment", "Venue experience", "Execution"],
+      },
+      {
+        slug: "award-ceremonies",
+        name: "Award Ceremonies",
+        href: "/corporate-events/award-ceremonies/",
+        line: "Recognition staged with gravity — script, reveal rhythm and discipline.",
+        heroImage: "/images/ip/awards-hero.jpg",
+        covers: ["Ceremony scripting", "Stage and lighting", "Award reveal", "Guest management"],
+      },
+      {
+        slug: "brand-activations",
+        name: "Brand Activations",
+        href: "/corporate-events/brand-activations/",
+        line: "Brand worlds people can walk into, touch and remember.",
+        heroImage: "/images/production/branded-content.jpg",
+        covers: ["Experience design", "Installations", "Staff and host management", "Measurement"],
+      },
+      {
+        slug: "exhibitions",
+        name: "Exhibitions",
+        href: "/corporate-events/exhibitions/",
+        line: "Stalls and exhibition worlds designed around flow, dwell and discovery.",
+        heroImage: "/images/ip/exhibitions-hero.jpg",
+        covers: ["Booth architecture", "Visitor flow", "Graphics and media", "Build and operations"],
+      },
+      {
+        slug: "mice-experiences",
+        name: "MICE & Corporate Experiences",
+        href: "/corporate-events/mice-experiences/",
+        heroImage: "/images/ip/best-products-hero.jpg",
+        line: "Meetings, incentives, conferences and exhibitions — one continuous experience.",
+        covers: ["Travel and venue", "Delegate journeys", "Programme design", "Production control"],
+      },
+      {
+        slug: "corporate-event-production",
+        name: "Corporate Event Production",
+        href: "/corporate-events/corporate-event-production/",
+        heroImage: "/images/production/index-hero.jpg",
+        line: "The technical backbone — stage, sound, light, video and show control.",
+        covers: ["Stage and set", "Sound and lighting", "Video and projection", "Show calling"],
+      },
+    ],
+  },
+  {
+    id: "annual-functions",
+    name: "Annual Functions",
+    eyebrow: "Annual Functions",
+    title: "Institutions, celebrated.",
+    statement: "Schools, colleges and organisations — celebrations built on culture and performance.",
+    href: "/annual-functions/",
+    intro:
+      "Planning and executing institutional celebrations and performances, from the first rehearsal to the final bow.",
+    heroImage: "/images/about/team-vision.jpg",
+    ctaSecondary: { label: "Explore Stage Performances", href: "/annual-functions/stage-performances/" },
+    subsections: [
+      {
+        slug: "school-annual-functions",
+        name: "School Annual Functions",
+        href: "/annual-functions/school-annual-functions/",
+        heroImage: "/images/about/hero.jpg",
+        line: "Annual days built around children, stage discipline and proud families.",
+        covers: ["Programme design", "Rehearsals", "Costume and makeup", "Show execution"],
+      },
+      {
+        slug: "college-festivals",
+        name: "College Festivals & Cultural Events",
+        href: "/annual-functions/college-festivals/",
+        heroImage: "/images/ip/concerts-hero.jpg",
+        line: "Multi-day festivals with stages, artists, logistics and crowd flow.",
+        covers: ["Festival format", "Multiple stages", "Artist coordination", "Crowd management"],
+      },
+      {
+        slug: "annual-day",
+        name: "Annual Day Celebrations",
+        href: "/annual-functions/annual-day/",
+        heroImage: "/images/ip/awards-hero.jpg",
+        line: "An institution's year, distilled into one credible ceremony.",
+        covers: ["Script and awards", "Stage design", "Performances", "Ceremony control"],
+      },
+      {
+        slug: "stage-performances",
+        name: "Stage Performances",
+        href: "/annual-functions/stage-performances/",
+        line: "Performance direction drawn from three hundred-plus stages.",
+        heroImage: "/images/about/archival-dance.jpg",
+        covers: ["Concept and blocking", "Choreography", "Lighting and sound", "Cue control"],
+      },
+      {
+        slug: "choreography-dance",
+        name: "Choreography & Dance Productions",
+        href: "/annual-functions/choreography-dance/",
+        heroImage: "/images/about/story-hero.jpg",
+        line: "Dance as storytelling — rehearsed, drilled and performed with precision.",
+        covers: ["Choreography", "Rehearsal schedule", "Costume and formation", "Performance direction"],
+      },
+      {
+        slug: "cultural-programmes",
+        name: "Cultural Programmes",
+        href: "/annual-functions/cultural-programmes/",
+        heroImage: "/images/ip/devotional-hero.jpg",
+        line: "Programmes that carry culture, not just fill a running order.",
+        covers: ["Programme curation", "Artists and troupes", "Music and narrative", "Stage flow"],
+      },
+      {
+        slug: "entertainment-artist-management",
+        name: "Entertainment & Artist Management",
+        href: "/annual-functions/entertainment-artist-management/",
+        heroImage: "/images/ip/fashion-hero.jpg",
+        line: "The right artists, contracted, briefed and delivered on time.",
+        covers: ["Artist booking", "Contracts and logistics", "Green room and riders", "Show coordination"],
+      },
+      {
+        slug: "technical-production",
+        name: "Technical Production & Execution",
+        href: "/annual-functions/technical-production/",
+        heroImage: "/images/ip/exhibitions-hero.jpg",
+        line: "Rigging, sound, light, video and control — safe, rehearsed, repeatable.",
+        covers: ["Rigging and stage", "Sound and lighting", "Video and LED", "Back-of-house control"],
+      },
+    ],
+  },
+];
+
+/** Existing sections that stay reachable but do not occupy a ribbon slot. */
+export const secondaryLinks: { name: string; href: string; note: string }[] = [
+  { name: "Signature Entries", href: "/weddings/experiences/", note: "Wedding moments" },
+  { name: "Destination Worlds", href: "/destinations/", note: "Six worlds" },
+  { name: "IP Events", href: "/ip-events/", note: "Owned properties" },
+  { name: "Film & Content Production", href: "/production/", note: "Film & content" },
+];
+
+export const ribbonLinks: { label: string; href: string; sections: string[] }[] = [
+  { label: "Home", href: "/", sections: ["/"] },
+  { label: "About Us", href: "/about/", sections: ["/about/"] },
+  {
+    label: "Our Services",
+    href: "/weddings/",
+    // Only the three primary event categories own this ribbon item. The
+    // secondary sections (Production, Destinations, IP Events) intentionally
+    // get no highlight — they are not what "Our Services" refers to.
+    sections: ["/weddings/", "/corporate-events/", "/annual-functions/"],
+  },
+  { label: "Blog", href: "/blog/", sections: ["/blog/"] },
+  { label: "Contact Us", href: "/contact/", sections: ["/contact/"] },
+];
+
+export const categoryById = (id: string) => serviceCategories.find((c) => c.id === id);

@@ -1,16 +1,20 @@
 ---
 import "../styles/global.css";
+import { ribbonLinks, serviceCategories, secondaryLinks } from "../data/serviceStructure";
 
 interface Props {
   solid?: boolean;
 }
 
 const { solid = false } = Astro.props;
+
+// "|"-separated: one ribbon item can own several section prefixes.
+const sectionsAttr = (sections: string[]) => sections.join("|");
 ---
 
 <nav class="navbar" data-solid={solid}>
   <div class="nav-container">
-    <a href="/" class="nav-logo">
+    <a href="/" class="nav-logo" aria-label="Third Eye Events — home">
       <!-- 820x403 source was 198KB and downloaded on every page for a 102x50
            slot. The sized PNGs are 7.5/22.6/42.8KB; a 2x phone takes the 204. -->
       <img
@@ -23,17 +27,63 @@ const { solid = false } = Astro.props;
       />
     </a>
 
-    <!-- data-section = the whole section a link owns. It is wider than href:
-         the weddings sub-pages (/weddings/, /weddings/vedic/, /weddings/concepts/,
-         /weddings/destination/) belong to "Signature Entries" but are not
-         descendants of /weddings/experiences/, so href alone highlighted nothing. -->
     <div class="nav-links">
-      <a href="/destinations/" data-section="/destinations/" class="nav-link">Destinations</a>
-      <a href="/weddings/experiences/" data-section="/weddings/" class="nav-link">Signature Entries</a>
-      <a href="/ip-events/" data-section="/ip-events/" class="nav-link">IP Events</a>
-      <a href="/production/" data-section="/production/" class="nav-link">Production</a>
-      <a href="/about/" data-section="/about/" class="nav-link">About</a>
-      <a href="/contact/" class="nav-cta">Get in Touch</a>
+      {
+        ribbonLinks.map((link) =>
+          link.label === "Our Services" ? (
+            <div class="nav-services">
+              <button
+                type="button"
+                class="nav-link nav-services__trigger"
+                data-sections={sectionsAttr(link.sections)}
+                aria-expanded="false"
+                aria-controls="services-menu"
+              >
+                Our Services
+                <span class="nav-services__chevron" aria-hidden="true"></span>
+              </button>
+
+              <div class="mega" id="services-menu">
+                <div class="mega__inner">
+                  {serviceCategories.map((cat) => (
+                    <div class="mega__col">
+                      <a class="mega__heading display" href={cat.href}>{cat.name}</a>
+                      <p class="mega__note">{cat.statement}</p>
+                      <ul role="list">
+                        {cat.subsections.map((sub) => (
+                          <li><a href={sub.href}>{sub.name}</a></li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  <div class="mega__col mega__col--secondary">
+                    <p class="microcopy mega__eyebrow">Also from Third Eye</p>
+                    <ul role="list">
+                      {secondaryLinks.map((item) => (
+                        <li>
+                          <a href={item.href}>
+                            <span>{item.name}</span>
+                            <small>{item.note}</small>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <a
+              href={link.href}
+              data-sections={sectionsAttr(link.sections)}
+              class="nav-link"
+            >
+              {link.label}
+            </a>
+          )
+        )
+      }
+      <a href="/contact/" class="nav-cta" data-cta="nav" data-cta-label="Get in Touch">Get in Touch</a>
     </div>
 
     <button class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-menu">
@@ -46,12 +96,41 @@ const { solid = false } = Astro.props;
   <div id="nav-menu" class="nav-overlay">
     <div class="overlay-content">
       <div class="overlay-links">
-        <a href="/destinations/" data-section="/destinations/" class="overlay-link">Destinations</a>
-        <a href="/weddings/experiences/" data-section="/weddings/" class="overlay-link">Signature Entries</a>
-        <a href="/ip-events/" data-section="/ip-events/" class="overlay-link">IP Events</a>
-        <a href="/production/" data-section="/production/" class="overlay-link">Production</a>
-        <a href="/about/" data-section="/about/" class="overlay-link">About</a>
-        <a href="/contact/" class="overlay-cta">Get in Touch</a>
+        <a href="/" class="overlay-link">Home</a>
+        <a href="/about/" data-sections="/about/" class="overlay-link">About Us</a>
+
+        <details class="overlay-group">
+          <summary
+            class="overlay-link overlay-group__summary"
+            data-sections={sectionsAttr(ribbonLinks.find((l) => l.label === "Our Services")!.sections)}
+          >
+            Our Services
+          </summary>
+          <div class="overlay-group__body">
+            {serviceCategories.map((cat) => (
+              <div class="overlay-group__cat">
+                <a class="overlay-group__label" href={cat.href}>{cat.name} →</a>
+                <ul role="list">
+                  {cat.subsections.map((sub) => (
+                    <li><a href={sub.href}>{sub.name}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div class="overlay-group__cat">
+              <span class="overlay-group__label" aria-hidden="true">Also from Third Eye</span>
+              <ul role="list">
+                {secondaryLinks.map((item) => (
+                  <li><a href={item.href}>{item.name}</a></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <a href="/blog/" data-sections="/blog/" class="overlay-link">Blog</a>
+        <a href="/contact/" data-sections="/contact/" class="overlay-link">Contact Us</a>
+        <a href="/contact/" class="overlay-cta" data-cta="nav" data-cta-label="Get in Touch">Get in Touch</a>
       </div>
     </div>
   </div>
@@ -61,7 +140,8 @@ const { solid = false } = Astro.props;
   function initNavbar() {
     const toggle = document.querySelector(".nav-toggle");
     const menu = document.querySelector(".nav-overlay");
-    const links = document.querySelectorAll(".overlay-link, .overlay-cta");
+    // Only real destinations close the overlay — the <summary> is not a link.
+    const links = document.querySelectorAll<HTMLAnchorElement>("a.overlay-link, .overlay-cta, .overlay-group__body a");
 
     if (!toggle || !menu) return;
 
@@ -92,7 +172,7 @@ const { solid = false } = Astro.props;
 
     toggle.addEventListener("click", () => toggleMenu());
 
-    links.forEach(link => {
+    links.forEach((link) => {
       link.addEventListener("click", () => toggleMenu(true));
     });
 
@@ -103,6 +183,40 @@ const { solid = false } = Astro.props;
         (toggle as HTMLElement).focus();
       }
     });
+  }
+
+  /* Desktop mega-menu: hover/focus opens, pointer leave or Escape closes.
+     Click also toggles so touch and keyboard users get the same control. */
+  function initServicesMenu() {
+    const services = document.querySelector<HTMLElement>(".nav-services");
+    const trigger = services?.querySelector<HTMLButtonElement>(".nav-services__trigger");
+    if (!services || !trigger) return;
+
+    const setOpen = (open: boolean) => {
+      services.classList.toggle("is-open", open);
+      trigger.setAttribute("aria-expanded", String(open));
+    };
+
+    services.addEventListener("mouseenter", () => setOpen(true));
+    services.addEventListener("mouseleave", () => setOpen(false));
+    trigger.addEventListener("focus", () => setOpen(true));
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      setOpen(!services.classList.contains("is-open"));
+    });
+    // Module re-executes on every ClientRouter swap — remove the previous
+    // document listener so Escapes don't stack up across navigations.
+    const w = window as unknown as { __teMegaEsc?: (e: KeyboardEvent) => void };
+    if (w.__teMegaEsc) document.removeEventListener("keydown", w.__teMegaEsc);
+    w.__teMegaEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && services.classList.contains("is-open")) {
+        setOpen(false);
+        trigger.focus();
+      }
+    };
+    document.addEventListener("keydown", w.__teMegaEsc);
+    // A link tap inside the panel should close it (ClientRouter swaps the page).
+    services.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
   }
 
   /* The header is transparent over the hero by design — but it must not STAY
@@ -129,12 +243,10 @@ const { solid = false } = Astro.props;
     apply();
   }
 
-  /* Mark the section the visitor is in. Without this the nav gives no
-     "you are here" signal — the visitor can't tell /weddings/vedic/ from
-     /production/ except by reading the page.
-     Matching uses data-section (the whole section a link owns), falling back
-     to href; both sides are normalised to a single trailing slash so
-     /about and /about/ behave the same. */
+  /* Mark the section the visitor is in. Matching uses data-sections (a "|"
+     separated list of section prefixes a link owns), which is wider than href:
+     the weddings sub-pages belong to Our Services but are not descendants of
+     /weddings/experiences/. Both sides are normalised to one trailing slash. */
   function initNavCurrent() {
     const norm = (p: string) => {
       if (!p) return "/";
@@ -142,17 +254,18 @@ const { solid = false } = Astro.props;
     };
     const path = norm(location.pathname);
     document
-      .querySelectorAll<HTMLAnchorElement>(".nav-link, .overlay-link")
-      .forEach((a) => {
-        const section = norm(a.dataset.section || a.getAttribute("href") || "");
-        if (section === "/") return;
-        const isCurrent = path === section || path.startsWith(section);
-        if (isCurrent) a.setAttribute("aria-current", "page");
-        else a.removeAttribute("aria-current");
+      .querySelectorAll<HTMLElement>(".nav-link, .overlay-link, .overlay-group__summary")
+      .forEach((el) => {
+        const raw = el.dataset.sections || el.getAttribute("href") || "";
+        const sections = raw.split("|").filter(Boolean).map(norm);
+        const isCurrent = sections.some((section) => section !== "/" && (path === section || path.startsWith(section)));
+        if (isCurrent) el.setAttribute("aria-current", "page");
+        else el.removeAttribute("aria-current");
       });
   }
 
   document.addEventListener("astro:page-load", initNavbar);
+  document.addEventListener("astro:page-load", initServicesMenu);
   document.addEventListener("astro:page-load", initNavSolid);
   document.addEventListener("astro:page-load", initNavCurrent);
 </script>
@@ -182,6 +295,9 @@ const { solid = false } = Astro.props;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    /* Containing block for the mega panel: centring it on the small trigger
+       pushed its right edge 120px past a 1440px viewport. */
+    position: relative;
   }
 
   .nav-logo img {
@@ -196,7 +312,7 @@ const { solid = false } = Astro.props;
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 2.5rem;
+    gap: 2rem;
   }
 
   .nav-link {
@@ -208,6 +324,10 @@ const { solid = false } = Astro.props;
     letter-spacing: 0.02em;
     transition: color 0.3s ease;
     position: relative;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
   }
 
   .nav-link:hover {
@@ -229,7 +349,7 @@ const { solid = false } = Astro.props;
     width: 100%;
   }
 
-  /* Current section — the only "you are here" signal on a 76-page site.
+  /* Current section — the "you are here" signal across the whole site.
      aria-current drives it, so assistive tech gets the same information. */
   .nav-link[aria-current="page"] {
     color: #fff;
@@ -237,6 +357,135 @@ const { solid = false } = Astro.props;
 
   .nav-link[aria-current="page"]::after {
     width: 100%;
+  }
+
+  /* ---- Our Services mega-menu ---- */
+  .nav-services {
+    /* static so .mega resolves against .nav-container, not this ~110px button */
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-services__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    /* The visible link is ~25px tall; the control must still be >=44px. */
+    min-height: 44px;
+  }
+
+  .nav-services__chevron {
+    width: 6px;
+    height: 6px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.3s var(--ease-in-out-soft);
+  }
+
+  .nav-services.is-open .nav-services__chevron {
+    transform: translateY(1px) rotate(225deg);
+  }
+
+  .mega {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    width: min(1100px, calc(100vw - 4rem));
+    background: rgba(10, 10, 10, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s var(--ease-in-out-soft), visibility 0.25s;
+    /* Hover bridge: the gap above the panel stays inside .nav-services so the
+       pointer never leaves the wrapper between trigger and panel. */
+    z-index: 1100;
+  }
+
+  .nav-services.is-open .mega {
+    opacity: 1;
+    visibility: visible;
+  }
+  .mega::before {
+    content: "";
+    position: absolute;
+    inset: -1.5rem 0 auto;
+    height: 1.5rem;
+  }
+
+  .mega__inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
+  }
+
+  @media (min-width: 72em) {
+    .mega__inner {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .mega__heading {
+    display: inline-block;
+    font-size: 1.35rem;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 0.35rem;
+  }
+
+  .mega__heading:hover {
+    color: #c5a059;
+  }
+
+  .mega__note {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 1rem;
+    min-height: 2.5em;
+  }
+
+  .mega__col ul {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .mega__col li a {
+    display: block;
+    padding-block: 0.35rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    transition: color var(--dur-micro) ease, translate var(--dur-standard) var(--ease-out-expo);
+  }
+
+  .mega__col li a:hover {
+    color: #c5a059;
+    translate: 0.25em 0;
+  }
+
+  .mega__col--secondary {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    padding-left: 2rem;
+  }
+
+  .mega__eyebrow {
+    color: #c5a059;
+    margin-bottom: 1rem;
+  }
+
+  .mega__col--secondary li a span,
+  .mega__col--secondary li a small {
+    display: block;
+  }
+
+  .mega__col--secondary li a small {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 0.1rem;
   }
 
   .nav-cta {
@@ -249,6 +498,7 @@ const { solid = false } = Astro.props;
     font-weight: 600;
     border-radius: 2px;
     transition: transform 0.3s var(--ease-in-out-soft), background 0.3s ease;
+    white-space: nowrap;
   }
 
   .nav-cta:hover {
@@ -314,6 +564,7 @@ const { solid = false } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow-y: auto;
   }
 
   .nav-overlay.is-open {
@@ -325,13 +576,13 @@ const { solid = false } = Astro.props;
     text-align: center;
     width: 100%;
     max-width: 600px;
-    padding: 0 2rem;
+    padding: 5rem 1.5rem 3rem;
   }
 
   .overlay-links {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
     align-items: center;
   }
 
@@ -339,14 +590,13 @@ const { solid = false } = Astro.props;
     color: #fff;
     text-decoration: none;
     font-family: var(--font-display);
-    /* 2.5rem broke "Signature Entries" onto two lines at 390px (the widest
-       label is now ~340px against 326px of room). Scale with the viewport
-       and keep a 1.75rem floor so the menu stays legible on small phones. */
-    font-size: clamp(1.75rem, 6.8vw, 2.5rem);
+    /* Scales with the viewport; 1.75rem floor keeps small phones legible. */
+    font-size: clamp(1.6rem, 6.4vw, 2.5rem);
     font-weight: 400;
-    transition: color 0.3s ease, transform 0.3s var(--ease-in-out-soft);
+    transition: color 0.3s ease;
     opacity: 0;
     transform: translateY(20px);
+    display: block;
   }
 
   .nav-overlay.is-open .overlay-link {
@@ -355,17 +605,79 @@ const { solid = false } = Astro.props;
 
   .overlay-link:hover {
     color: #c5a059;
-    transform: scale(1.05);
   }
 
-  /* Same "you are here" signal as the desktop bar, so the mobile overlay
-     doesn't lose the information the wide nav carries. */
+  /* Same "you are here" signal as the desktop bar. */
   .overlay-link[aria-current="page"] {
     color: #c5a059;
   }
 
+  /* Mobile service tree — native details keeps it keyboard accessible. */
+  .overlay-group {
+    width: 100%;
+  }
+
+  .overlay-group__summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .overlay-group__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .overlay-group__summary::after {
+    content: "+";
+    margin-left: 0.4rem;
+    font-family: var(--font-body);
+    font-size: 0.8em;
+    vertical-align: middle;
+  }
+
+  .overlay-group[open] .overlay-group__summary::after {
+    content: "−";
+  }
+
+  .overlay-group__body {
+    display: grid;
+    gap: 1.5rem;
+    text-align: left;
+    padding: 1.5rem 0 0.5rem;
+  }
+
+  .overlay-group__label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c5a059;
+    text-decoration: none;
+    padding-block: 0.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .overlay-group__body ul {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .overlay-group__body li a {
+    display: block;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding-block: 0.35rem;
+  }
+
+  .overlay-group__body li a:hover {
+    color: #c5a059;
+  }
+
   .overlay-cta {
-    margin-top: 1rem;
+    margin-top: 0.5rem;
     background: #c5a059;
     color: #000;
     text-decoration: none;
@@ -400,6 +712,13 @@ const { solid = false } = Astro.props;
     }
     .nav-toggle {
       display: block;
+    }
+  }
+
+  /* Small phones: service tree needs two columns to stay scannable. */
+  @media (min-width: 40em) and (max-width: 64em) {
+    .overlay-group__body {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

@@ -6,9 +6,60 @@ import CTA from "../components/CTA.astro";
 import { founderTimeline } from "../data/founder";
 import { SITE_URL, ORG_ID } from "../data/site";
 
+/* Phase 01 structural index — maps the proposed About Us sections to the
+   approved pages and anchors that already carry the content. */
+const aboutSections = [
+  { name: "Who We Are", href: "/about/story/", note: "The story behind Third Eye" },
+  { name: "Our Approach", href: "/about/philosophy/", note: "Principles we work by" },
+  { name: "Our Journey", href: "/about/story/", note: "From stage to scale" },
+  { name: "Our Expertise", href: "/about/vision/", note: "What we have built" },
+  { name: "Our Production Capabilities", href: "#event-production", note: "Event-day execution" },
+  { name: "Film & Content Production", href: "/production/", note: "Behind every frame" },
+  { name: "Why Third Eye Events", href: "/about/founder/", note: "The people behind it" },
+  { name: "Contact / Enquiry", href: "/contact/", note: "Start a conversation" },
+];
+
 const title = "About — Not Built on Events. Built on Vision. | Third Eye Events";
 const description =
   "The story of Third Eye Events and founder Gautam GS — from dancer to choreographer to creator to entrepreneur to experience builder. From struggle to stage, stage to scale, scale to purpose.";
+
+/* The Journey is presented as four acts rather than one long chronological
+   wall of text. Every milestone stays available inside its act — the detail
+   is progressive, never discarded. */
+const journeyActs = [
+  {
+    no: "01",
+    title: "The Formative Years",
+    span: "Bareilly → Delhi",
+    line: "Discipline before recognition. Long rehearsals, silent struggle and a place earned on stage.",
+    from: 0,
+    to: 2,
+  },
+  {
+    no: "02",
+    title: "The Professional Years",
+    span: "Mumbai → The World",
+    line: "300+ performances, national television and audiences across continents.",
+    from: 2,
+    to: 4,
+  },
+  {
+    no: "03",
+    title: "The Entrepreneurial Leap",
+    span: "2013 → 2016",
+    line: "BMP Fire, then Third Eye. The performer becomes the builder.",
+    from: 4,
+    to: 7,
+  },
+  {
+    no: "04",
+    title: "The Experience Era",
+    span: "2016 → Today",
+    line: "Multi-city production, weddings, owned formats and a wider purpose.",
+    from: 7,
+    to: founderTimeline.length,
+  },
+];
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -28,16 +79,39 @@ const personSchema = {
     statement="From struggle to stage. From stage to scale. From scale to purpose."
   />
 
+  <!-- PHASE 01 — structural index of the proposed About Us sections -->
+  <section class="section section--compact about-index" aria-label="About Us sections">
+    <div class="container">
+      <p class="eyebrow reveal">About Us</p>
+      <ul role="list" class="about-index__grid">
+        {
+          aboutSections.map((s, i) => (
+            <li class="reveal" style={`--reveal-delay: ${(i % 3) * 70}ms`}>
+              <a href={s.href}>
+                <span class="display about-index__name">{s.name}</span>
+                <span class="text-muted about-index__note">{s.note}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
   <!-- STORY -->
   <section class="section" id="story" aria-labelledby="story-title">
     <div class="container story__grid">
       <figure class="ph ph--imaged ph--framed story__portrait reveal-mask">
         <ExperienceImage
-          src="/images/about/archival-dance.jpg"
-          alt="Archival performance imagery from the years on stage"
+          src="/images/ip/concerts-hero.jpg"
+          alt="A concert stage at full scale, with trussed lighting, sound and a packed audience"
           fill
+          sizes="(min-width: 56em) 45vw, 92vw"
         />
         <span class="ph__scrim" aria-hidden="true"></span>
+        <figcaption class="microcopy story__caption">
+          From the first rehearsal to a room of thousands — scale is built, not assumed.
+        </figcaption>
       </figure>
       <div class="story__text">
         <p class="eyebrow reveal">The Story</p>
@@ -81,23 +155,126 @@ const personSchema = {
     </div>
   </section>
 
-  <!-- TIMELINE -->
+  <!-- JOURNEY — four acts, with the full chronology available on demand -->
   <section class="section timeline" aria-labelledby="timeline-title">
     <div class="container">
-      <h2 class="eyebrow reveal" id="timeline-title">The Journey</h2>
-      <ul role="list" class="tl">
+      <p class="eyebrow reveal" id="timeline-title">The Journey</p>
+      <h2 class="display section-title reveal" style="--reveal-delay: 120ms">
+        Four acts. One direction.
+      </h2>
+      <p class="text-muted measure reveal" style="--reveal-delay: 200ms">
+        From a street in Bareilly to stages across the world, then to an ecosystem of experiences.
+        Open an act for the full chronology.
+      </p>
+
+      <div class="journey-grid">
         {
-          founderTimeline.map((m, i) => (
-            <li class="tl__item reveal" style={`--reveal-delay: ${i * 70}ms`}>
-              <span class="display tl__period">{m.period}</span>
-              <div class="tl__content">
-                <h3 class="tl__title">{m.title}</h3>
-                <p class="text-muted tl__detail">{m.detail}</p>
+          journeyActs.map((act, i) => (
+            <article class="act reveal" style={`--reveal-delay: ${i * 90}ms`}>
+              <header class="act__head">
+                <span class="display act__no" aria-hidden="true">{act.no}</span>
+                <div>
+                  <p class="microcopy act__span">{act.span}</p>
+                  <h3 class="display act__title">{act.title}</h3>
+                </div>
+              </header>
+              <p class="text-muted act__line">{act.line}</p>
+              <ul role="list" class="act__milestones">
+                {
+                  founderTimeline.slice(act.from, act.to).map((m) => (
+                    <li class="act__milestone">
+                      <span class="microcopy act__period">{m.period}</span>
+                      <span class="act__label">{m.title}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+              <details class="act__more">
+                <summary>Read the detail</summary>
+                <ul role="list" class="act__detail">
+                  {
+                    founderTimeline.slice(act.from, act.to).map((m) => (
+                      <li>
+                        <strong>{m.period} — {m.title}.</strong> {m.detail}
+                      </li>
+                    ))
+                  }
+                </ul>
+              </details>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT PRODUCTION CAPABILITIES -->
+  <section class="section event-production" id="event-production" aria-labelledby="ep-title">
+    <div class="container">
+      <p class="eyebrow reveal">Our Production Capabilities</p>
+      <h2 class="display ep-title reveal" id="ep-title" style="--reveal-delay: 120ms">
+        What happens behind the event.
+      </h2>
+      <p class="text-muted measure reveal" style="--reveal-delay: 200ms">
+        Production is not a description. It is the chain of decisions and people that turns an idea into a
+        running show — and holds it together on the day.
+      </p>
+
+      <div class="ep-visuals">
+        <figure class="ep-shot reveal-mask">
+          <ExperienceImage
+            src="/images/ip/awards-hero.jpg"
+            alt="A spotlit award stage with a seated audience — stage, light and show control"
+            fill
+            sizes="(min-width: 48em) 45vw, 92vw"
+          />
+          <figcaption class="microcopy">Stage, light and show control</figcaption>
+        </figure>
+        <figure class="ep-shot reveal-mask">
+          <ExperienceImage
+            src="/images/ip/exhibitions-hero.jpg"
+            alt="An exhibition hall with overhead trusses, rigged lighting and a built installation"
+            fill
+            sizes="(min-width: 48em) 45vw, 92vw"
+          />
+          <figcaption class="microcopy">Rigging, build and installation</figcaption>
+        </figure>
+      </div>
+
+      <p class="text-muted measure ep-note reveal">
+        What the guest sees is a seamless moment. What makes it possible is a signed-off floor plan, a
+        rig checked before doors, artists briefed on their cues, and one show caller holding the run.
+      </p>
+
+      <ol role="list" class="ep-chain">
+        {
+          [
+            ["Event planning and coordination", "One accountable plan — owners, timings, dependencies."],
+            ["Creative development and conceptualisation", "The idea made concrete before it reaches the floor."],
+            ["Stage, set and technical production", "Structure, rigging and build — engineered, not improvised."],
+            ["Sound, lighting and visual systems", "Designed for the room, rehearsed for the moment."],
+            ["Artist, performer and vendor coordination", "Every party briefed, contracted and on time."],
+            ["On-ground event management", "The floor run by people who have rehearsed it."],
+            ["Installation, setup and execution", "Build, check, reset — nothing left to chance."],
+            ["Event-day coordination and production control", "One show caller, one cue sheet, one standard."],
+          ].map(([name, line], i) => (
+            <li class="ep-node reveal" style={`--reveal-delay: ${(i % 4) * 70}ms`}>
+              <span class="microcopy ep-num">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 class="ep-name">{name}</h3>
+                <p class="text-muted ep-line">{line}</p>
               </div>
             </li>
           ))
         }
-      </ul>
+      </ol>
+
+      <div class="ep-links reveal">
+        <a href="/weddings/production-execution/">Wedding production →</a>
+        <a href="/corporate-events/corporate-event-production/">Corporate production →</a>
+        <a href="/annual-functions/technical-production/">Annual function production →</a>
+        <a href="/production/">Film &amp; content production →</a>
+      </div>
     </div>
   </section>
 
@@ -140,6 +317,160 @@ const personSchema = {
   <CTA title="Continue With Us" />
 
   <style>
+    /* Event production capabilities */
+    .event-production {
+      scroll-margin-top: var(--nav-h);
+      background: linear-gradient(180deg, transparent, rgba(23, 23, 23, 0.55));
+    }
+
+    .ep-title {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      margin-block: 1rem 1rem;
+    }
+
+    .ep-visuals {
+      display: grid;
+      gap: clamp(1rem, 2.5vw, 1.5rem);
+      margin-top: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    @media (min-width: 48em) {
+      .ep-visuals {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .ep-shot {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      margin: 0;
+      border: 1px solid var(--line);
+    }
+
+    .ep-shot figcaption {
+      position: absolute;
+      inset: auto 1rem 0.9rem;
+      z-index: 2;
+      color: var(--color-ivory);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .ep-shot::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      z-index: 1;
+      background: linear-gradient(180deg, transparent, rgba(5, 5, 5, 0.75));
+      pointer-events: none;
+    }
+
+    .ep-note {
+      margin-top: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .ep-chain {
+      margin-top: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    .ep-node {
+      display: grid;
+      gap: 0.6rem 2rem;
+      padding-block: 1.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ep-node:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    @media (min-width: 48em) {
+      .ep-node {
+        grid-template-columns: 3rem 1fr;
+      }
+    }
+
+    .ep-num {
+      color: var(--color-gold);
+    }
+
+    .ep-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .ep-line {
+      font-size: 0.92rem;
+    }
+
+    .ep-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .ep-links a {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      text-decoration: none;
+      padding-block: 0.3rem;
+    }
+
+    .ep-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Phase 01 structural index */
+    .about-index__grid {
+      display: grid;
+      gap: 0;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 48em) {
+      .about-index__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+      }
+    }
+
+    .about-index__grid li {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-index__grid a {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-block: 1.1rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .about-index__name {
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      transition: color var(--dur-micro) ease;
+    }
+
+    .about-index__grid a:hover .about-index__name {
+      color: var(--color-gold);
+    }
+
+    .about-index__note {
+      font-size: 0.85rem;
+    }
+
     .section-title {
       font-size: clamp(2.2rem, 5vw, 4rem);
       margin-block: 1.2rem;
@@ -256,58 +587,150 @@ const personSchema = {
       color: var(--color-gold);
     }
 
-    /* Timeline */
+    /* Journey — four graphic acts instead of a forced timeline wall */
+    .story__caption {
+      position: absolute;
+      inset: auto 1.25rem 1rem;
+      z-index: 2;
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+    }
+
     .timeline,
     .evolution,
     #vision {
       scroll-margin-top: var(--nav-h);
     }
 
-    .tl {
+    .journey-grid {
+      display: grid;
+      gap: clamp(1rem, 2.5vw, 2rem);
       margin-top: clamp(2rem, 5vw, 3.5rem);
     }
 
-    .tl__item {
-      display: grid;
-      gap: 0.75rem 4rem;
-      padding-block: 1.8rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      transition: background 0.3s var(--ease-in-out-soft);
-    }
-
-    .tl__item:hover {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
     @media (min-width: 56em) {
-      .tl__item {
-        grid-template-columns: minmax(10rem, auto) 1fr;
+      .journey-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    .tl__period {
-      font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    .act {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 0;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .act__head {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    .act__no {
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 0.9;
+      color: var(--color-gold);
+      opacity: 0.75;
+    }
+
+    .act__span {
+      color: var(--color-gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .act__title {
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      line-height: 1.15;
+    }
+
+    .act__line {
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .act__milestones {
+      display: grid;
+      gap: 0;
+      margin-block: auto 0;
+    }
+
+    .act__milestone {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 1rem;
+      padding-block: 0.6rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .act__period {
+      flex: 0 0 7.5rem;
+      color: var(--color-gold);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .act__label {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .act__more {
+      border-top: 1px solid var(--line);
+      padding-top: 0.75rem;
+    }
+
+    .act__more summary {
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      list-style: none;
+    }
+
+    .act__more summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .act__more summary::after {
+      content: " +";
       color: var(--color-gold);
     }
 
-    .tl__content {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+    .act__more[open] summary::after {
+      content: " −";
     }
 
-    .tl__title {
-      font-size: 1.05rem;
+    .act__more summary:hover,
+    .act__more summary:focus-visible {
+      color: var(--color-gold);
+    }
+
+    .act__detail {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .act__detail li {
+      padding-left: 1rem;
+      border-left: 1px solid var(--line);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .act__detail strong {
+      color: var(--ink);
       font-weight: 600;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.35rem;
-      color: #fff;
-    }
-
-    .tl__detail {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.6);
     }
 
     /* Philosophy */

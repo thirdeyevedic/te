@@ -3,12 +3,41 @@
 interface Props {
   title?: string;
   line?: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
 }
 
 const {
   title = "Start a Conversation",
   line = "Every celebration has a beginning. Let yours have meaning.",
+  primaryHref = "/contact/",
+  primaryLabel = "Start a Conversation",
 } = Astro.props;
+
+/* The secondary path should stay contextually useful. Callers may override;
+   the path-based default prevents a wedding link from appearing on corporate
+   or annual-function pages that use the bare <CTA /> form. */
+const path = Astro.url.pathname;
+const contextual = path.startsWith("/weddings")
+  ? { href: "/weddings/experiences/", label: "Explore Signature Entries" }
+  : path.startsWith("/corporate-events")
+    ? { href: "/production/", label: "Explore Production" }
+    : path.startsWith("/annual-functions")
+      ? { href: "/annual-functions/stage-performances/", label: "Explore Stage Performances" }
+      : path.startsWith("/destinations")
+        ? { href: "/destinations/", label: "Explore Destinations" }
+        : path.startsWith("/ip-events")
+          ? { href: "/ip-events/", label: "Enter IP Portfolio" }
+          : path.startsWith("/production")
+            ? { href: "/production/", label: "See the System" }
+            : path.startsWith("/about")
+              ? { href: "/about/", label: "Continue the Journey" }
+              : { href: "/weddings/", label: "Explore Services" };
+
+const secondaryHref = Astro.props.secondaryHref ?? contextual.href;
+const secondaryLabel = Astro.props.secondaryLabel ?? contextual.label;
 ---
 
 <section class="cta atmosphere-radial">
@@ -16,8 +45,18 @@ const {
     <p class="statement reveal">{line}</p>
     <h2 class="display reveal" style="--reveal-delay: 120ms">{title}</h2>
     <div class="cta__actions reveal" style="--reveal-delay: 240ms">
-      <a class="btn btn--solid" href="/contact/">Start a Conversation</a>
-      <a class="btn btn--ghost" href="/weddings/experiences/">Explore Experiences</a>
+      <a
+        class="btn btn--solid"
+        href={primaryHref}
+        data-cta="primary"
+        data-cta-label={primaryLabel}
+      >{primaryLabel}</a>
+      <a
+        class="btn btn--ghost"
+        href={secondaryHref}
+        data-cta="secondary"
+        data-cta-label={secondaryLabel}
+      >{secondaryLabel}</a>
     </div>
   </div>
 </section>

@@ -28,17 +28,6 @@ export const ipEvents: IPEventCategory[] = [
     scalability: "City → national circuit",
   },
   {
-    id: "automotive",
-    heroImage: "/images/ip/automotive-hero.jpg",
-    name: "Automotive & Mobility",
-    description:
-      "Launch environments and motoring spectacles built with mechanical precision — vehicles presented as protagonists.",
-    focus: "Product drama · engineering storytelling",
-    potentialFormat: "Launch nights · track experiences · concours formats",
-    audience: "Brands · enthusiasts · press",
-    scalability: "Single marque → multi-brand festival",
-  },
-  {
     id: "awards",
     heroImage: "/images/ip/awards-hero.jpg",
     name: "Awards & Gala",

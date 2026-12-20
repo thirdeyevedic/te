@@ -1,0 +1,18 @@
+---
+import SubServicePage from "../../components/SubServicePage.astro";
+import { categoryById } from "../../data/serviceStructure";
+
+const category = categoryById("corporate-events")!;
+
+export function getStaticPaths() {
+  const category = categoryById("corporate-events")!;
+  return category.subsections.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+---
+
+<SubServicePage category={category} service={service} siblings={category.subsections.filter((s) => s.slug !== service.slug)} />

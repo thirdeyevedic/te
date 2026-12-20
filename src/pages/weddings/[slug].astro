@@ -1,0 +1,23 @@
+---
+import SubServicePage from "../../components/SubServicePage.astro";
+import { categoryById } from "../../data/serviceStructure";
+
+const category = categoryById("weddings")!;
+
+/* Existing wedding pages (vedic, destination, concepts, experiences) are
+   approved and stay on their own routes. Only the newly proposed subsections
+   are generated here, so nothing is duplicated or overwritten. */
+export function getStaticPaths() {
+  const category = categoryById("weddings")!;
+  return category.subsections
+    .filter((service) => !service.existing)
+    .map((service) => ({
+      params: { slug: service.slug },
+      props: { service },
+    }));
+}
+
+const { service } = Astro.props;
+---
+
+<SubServicePage category={category} service={service} siblings={category.subsections.filter((s) => s.slug !== service.slug)} />

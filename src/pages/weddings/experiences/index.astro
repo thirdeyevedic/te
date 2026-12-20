@@ -344,12 +344,27 @@ const entriesJSON = JSON.stringify(signatureEntries.map((e) => ({
         void wireCinematicMedia(entry, token);
       }
 
-      /** HEAD-probe a static asset, memoized per URL for the session. */
+      /** HEAD-probe a static asset, memoized per URL for the session.
+       *  A 200 is not enough: the repo ships placeholder mp4/mp3 stubs that
+       *  answer HEAD successfully but can never decode. Require a plausible
+       *  media size too, so those stubs fall back to the poster and never
+       *  surface a sound toggle that does nothing. */
       function assetExists(url: string): Promise<boolean> {
         let check = assetChecks.get(url);
         if (!check) {
           check = fetch(url, { method: "HEAD" })
-            .then((res) => res.ok)
+            .then((res) => {
+              if (!res.ok) return false;
+              // Reject only when the host affirmatively reports a tiny file.
+              // If the header is absent (some CDNs omit it), trust res.ok so a
+              // real asset never loses its control.
+              const raw = res.headers.get("Content-Length");
+              if (raw === null) return true;
+              const len = Number(raw);
+              // 20-byte mp4 / 104-byte mp3 placeholders are not decodable.
+              // Real sound identities and cinematic clips are far larger.
+              return !Number.isFinite(len) || len > 1024;
+            })
             .catch(() => false);
           assetChecks.set(url, check);
         }

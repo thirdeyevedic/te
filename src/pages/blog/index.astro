@@ -1,0 +1,158 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CTA from "../../components/CTA.astro";
+import { buildBreadcrumbs } from "../../utils/schema";
+
+const title = "Blog — Notes on Events, Culture & Execution | Third Eye Events";
+const description =
+  "The Third Eye Events journal — field notes on weddings, corporate events, annual functions, production and the discipline of execution.";
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Blog" },
+];
+const structuredData = [buildBreadcrumbs(crumbs)];
+---
+
+<BaseLayout title={title} description={description} path="/blog/" structuredData={structuredData}>
+  <PageHero
+    image="/images/about/hero.jpg"
+    eyebrow="Blog"
+    title="Notes from the field."
+    statement="Thinking on events, culture and the discipline behind execution."
+    breadcrumbs={crumbs}
+  />
+
+  <section class="section section--compact">
+    <div class="container">
+      <p class="eyebrow reveal">The journal</p>
+      <h2 class="display section-title reveal" style="--reveal-delay: 120ms">
+        One idea. One note. Clearly told.
+      </h2>
+      <p class="statement measure reveal" style="--reveal-delay: 200ms">
+        Each note will answer a single question a client actually asks — and show the work behind the answer.
+        Short text, real imagery, no filler.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Publishing structure">
+    <div class="container">
+      <p class="eyebrow reveal">How the journal is organised</p>
+      <div class="rel-grid journal-grid">
+        <article class="rel reveal">
+          <span class="microcopy">01 · Field Notes</span>
+          <span class="display rel__label">Weddings &amp; culture</span>
+          <p class="text-muted rel__line">
+            Rituals, destinations, entry moments and the decisions that shape a celebration.
+          </p>
+          <a class="link-line" href="/weddings/">Weddings</a>
+        </article>
+        <article class="rel reveal" style="--reveal-delay: 110ms">
+          <span class="microcopy">02 · Behind the Floor</span>
+          <span class="display rel__label">Production</span>
+          <p class="text-muted rel__line">
+            What planning, rigging, sound, light and show control actually involve on the day.
+          </p>
+          <a class="link-line" href="/about/#event-production">Production capabilities</a>
+        </article>
+        <article class="rel reveal" style="--reveal-delay: 220ms">
+          <span class="microcopy">03 · Points of View</span>
+          <span class="display rel__label">Corporate &amp; annual</span>
+          <p class="text-muted rel__line">
+            How institutional and commercial events are framed, staged and delivered.
+          </p>
+          <a class="link-line" href="/corporate-events/">Corporate Events</a>
+        </article>
+      </div>
+      <p class="text-muted measure journal-note reveal">
+        The first articles are drafted in the content stage. Topics and wording are approved before publication.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Explore services">
+    <div class="container">
+      <p class="eyebrow reveal">In the meantime</p>
+      <p class="text-muted measure reveal">Explore the three event categories.</p>
+      <div class="rel-grid">
+        <a class="rel reveal" href="/weddings/">
+          <span class="microcopy">Our Services</span>
+          <span class="display rel__label">Weddings →</span>
+        </a>
+        <a class="rel reveal" href="/corporate-events/" style="--reveal-delay: 110ms">
+          <span class="microcopy">Our Services</span>
+          <span class="display rel__label">Corporate Events →</span>
+        </a>
+        <a class="rel reveal" href="/annual-functions/" style="--reveal-delay: 220ms">
+          <span class="microcopy">Our Services</span>
+          <span class="display rel__label">Annual Functions →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Start a Conversation" />
+</BaseLayout>
+
+<style>
+  .rel-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 56em) {
+    .rel-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .rel {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-standard) ease;
+  }
+
+  .rel:hover {
+    border-color: var(--color-gold);
+  }
+
+  .rel__label {
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+  }
+
+  .journal-grid {
+    margin-top: 2rem;
+  }
+
+  .journal-grid .rel {
+    gap: 1rem;
+    min-height: 15rem;
+  }
+
+  .journal-grid .rel:first-child .microcopy,
+  .journal-grid .rel:nth-child(2) .microcopy,
+  .journal-grid .rel:nth-child(3) .microcopy {
+    color: var(--color-gold);
+  }
+
+  .journal-grid .rel .link-line {
+    margin-top: auto;
+  }
+
+  .rel__line,
+  .journal-note {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .journal-note {
+    margin-top: 2rem;
+  }
+</style>

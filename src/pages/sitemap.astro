@@ -5,6 +5,7 @@ import { destinations } from "../data/destinations";
 import { signatureEntries } from "../data/signatureEntries";
 import { ipEvents } from "../data/ipEvents";
 import { productionServices } from "../data/production";
+import { serviceCategories } from "../data/serviceStructure";
 
 const title = "Sitemap | Third Eye Events";
 const description =
@@ -16,17 +17,25 @@ const sections: {
   note?: string;
   links: { label: string; href: string }[];
 }[] = [
+  ...serviceCategories.map((cat) => ({
+    title: cat.name,
+    href: cat.href,
+    note: cat.statement,
+    links: cat.subsections.map((s) => ({ label: s.name, href: s.href })),
+  })),
   {
-    title: "Weddings",
+    title: "Weddings — deeper worlds",
     href: "/weddings/",
-    note: "Where celebration becomes experience.",
+    note: "Existing, approved wedding content.",
     links: [
       { label: "Vedic Weddings", href: "/weddings/vedic/" },
-      { label: "Destination Weddings", href: "/weddings/destination/" },
-      { label: "Wedding Concepts — Wedding Worlds", href: "/weddings/concepts/" },
-      { label: "Signature Entries", href: "/weddings/experiences/" },
+      { label: "Wedding Worlds — six concept families", href: "/weddings/concepts/" },
+      ...conceptFamilies.map((f) => ({
+        label: `— ${f.family}`,
+        href: `/weddings/concepts/#${f.id}`,
+      })),
       ...signatureEntries.map((e) => ({
-        label: `— ${e.title} (${e.category})`,
+        label: `Signature Entries — ${e.title} (${e.category})`,
         href: `/weddings/experiences/${e.slug}/`,
       })),
     ],
@@ -41,15 +50,6 @@ const sections: {
     })).concat([{ label: "India — One country. Seven worlds.", href: "/destinations/india/" }]),
   },
   {
-    title: "Wedding Concepts",
-    href: "/weddings/concepts/",
-    note: "Six semantic families.",
-    links: conceptFamilies.map((f) => ({
-      label: `${f.family} — ${f.concepts.map((c) => c.name).join(", ")}`,
-      href: `/weddings/concepts/#${f.id}`,
-    })),
-  },
-  {
     title: "IP Events",
     href: "/ip-events/",
     note: "Owned, designed and delivered by Third Eye.",
@@ -59,9 +59,9 @@ const sections: {
     })),
   },
   {
-    title: "Production",
+    title: "Film & Content Production",
     href: "/production/",
-    note: "Behind every frame.",
+    note: "Behind every frame — film, digital and branded content.",
     links: productionServices.map((s) => ({
       label: s.name,
       href: `/production/${s.id}/`,
@@ -107,7 +107,10 @@ const sections: {
           </ul>
         </section>
         <section class="sm-section reveal">
-          <h2><a class="display sm-heading" href="/contact/">Contact</a></h2>
+          <h2><a class="display sm-heading" href="/blog/">Blog</a></h2>
+        </section>
+        <section class="sm-section reveal">
+          <h2><a class="display sm-heading" href="/contact/">Contact Us</a></h2>
           <ul role="list">
             <li><a class="sm-link" href="/contact/">Start a Conversation</a></li>
             <li><a class="sm-link" href="/privacy/">Privacy Policy</a></li>

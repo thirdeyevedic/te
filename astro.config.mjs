@@ -21,7 +21,7 @@ export default defineConfig({
           priority = 1.0;
           changefreq = ChangeFreqEnum.WEEKLY;
         } else if (
-          /^https:\/\/thirdeyeevents\.com\/(weddings|destinations|event-ip|production|about)\/?$/.test(url)
+          /^https:\/\/thirdeyeevents\.com\/(weddings|corporate-events|annual-functions|destinations|ip-events|production|about)\/?$/.test(url)
         ) {
           priority = 0.9;
           changefreq = ChangeFreqEnum.MONTHLY;
@@ -39,6 +39,14 @@ export default defineConfig({
   ],
   build: {
     inlineStylesheets: 'auto',
+  },
+  /* ClientRouter re-executes inline module scripts through a
+     `data:application/javascript,` URL. Keeping scripts external avoids a CSP
+     violation without allowing `data:` in script-src. */
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
   },
   devToolbar: {
     enabled: false,

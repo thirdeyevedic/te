@@ -1,0 +1,8 @@
+---
+import CategoryPage from "../../components/CategoryPage.astro";
+import { categoryById } from "../../data/serviceStructure";
+
+const category = categoryById("annual-functions")!;
+---
+
+<CategoryPage category={category} />

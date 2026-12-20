@@ -3,3 +3,9 @@ https://www.thirdeyeevents.com/*  https://thirdeyeevents.com/:splat  301
 /weddings/vaidik/  /weddings/vedic/  301
 /event-ip/         /ip-events/       301
 /event-ip/*        /ip-events/:splat 301
+
+# Phase 01 — commercial product launches belong to Corporate Events.
+/ip-events/automotive/ /corporate-events/product-launches/ 301
+
+# Wedding Entries merged into the existing Signature Entries page.
+/weddings/entries/ /weddings/experiences/ 301

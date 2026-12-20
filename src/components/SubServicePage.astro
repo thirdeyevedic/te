@@ -1,0 +1,230 @@
+---
+/** Shared subsection page for the three event categories (Phase 01). */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import CTA from "./CTA.astro";
+import { buildBreadcrumbs } from "../utils/schema";
+import { ORG_ID } from "../data/site";
+import type { ServiceCategory, SubService } from "../data/serviceStructure";
+
+interface Props {
+  category: ServiceCategory;
+  service: SubService;
+  siblings: SubService[];
+}
+
+const { category, service, siblings } = Astro.props;
+const contactHref = `/contact/?type=${encodeURIComponent(service.slug)}`;
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Our Services" },
+  { label: category.name, href: category.href },
+  { label: service.name },
+];
+const structuredData = [
+  buildBreadcrumbs(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.name,
+    provider: { "@id": ORG_ID },
+    description: service.line,
+  },
+];
+---
+
+<BaseLayout
+  title={`${service.name} — ${category.name} | Third Eye Events`}
+  description={`${service.name}: ${service.line} Third Eye Events — ${category.name}.`}
+  path={service.href}
+  structuredData={structuredData}
+>
+  <PageHero
+    eyebrow={`${category.name} · ${service.name}`}
+    title={service.name}
+    statement={service.line}
+    image={service.heroImage ?? category.heroImage}
+    breadcrumbs={crumbs}
+  />
+
+  {
+    (service.detail || service.covers) && (
+      <section class="section section--compact" aria-labelledby="covers-title">
+        <div class="container">
+          <p class="eyebrow reveal" id="covers-title">What this covers</p>
+          {service.detail && <p class="statement measure reveal">{service.detail}</p>}
+          {service.covers && (
+            <ul role="list" class="covers">
+              {service.covers.map((item, i) => (
+                <li class="reveal" style={`--reveal-delay: ${i * 80}ms`}>{item}</li>
+              ))}
+            </ul>
+          )}
+          {service.meta && (
+            <dl class="svc-meta reveal">
+              {service.meta.map((m) => (
+                <div>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section related" aria-label={`More in ${category.name}`}>
+    <div class="container">
+      <div class="related__head">
+        <p class="eyebrow reveal">Back to parent</p>
+        <a class="display related__parent reveal" href={category.href}>All {category.name} →</a>
+      </div>
+
+      <p class="eyebrow reveal" style="--reveal-delay: 120ms">Explore other services</p>
+      <div class="rel-grid">
+        {
+          siblings.map((s, i) => (
+            <a class="rel reveal" href={s.href} style={`--reveal-delay: ${i * 70}ms`}>
+              <span class="microcopy">{category.name}</span>
+              <span class="display rel__label">{s.name} →</span>
+              <span class="text-muted rel__line">{s.line}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA
+    title={`Plan Your ${category.name} Event`}
+    primaryHref={contactHref}
+    secondaryHref={category.href}
+    secondaryLabel={`All ${category.name}`}
+  />
+</BaseLayout>
+
+<style>
+  .covers {
+    display: grid;
+    gap: 0;
+    margin-top: 2rem;
+  }
+
+  .covers li {
+    position: relative;
+    padding: 1.15rem 0 1.15rem 1.6rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-muted);
+  }
+
+  .covers li:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .covers li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.9em;
+    width: 0.75em;
+    height: 1px;
+    background: var(--color-gold);
+  }
+
+  .svc-meta {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 2.5rem;
+    max-width: 46ch;
+  }
+
+  .svc-meta div {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    border-top: 1px solid var(--line);
+    padding-top: 0.8rem;
+  }
+
+  .svc-meta dt {
+    min-width: 6.5rem;
+    color: var(--ink-faint);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .svc-meta dd {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+
+  .related {
+    background: linear-gradient(180deg, transparent, rgba(23, 23, 23, 0.55));
+  }
+
+  .related__head {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .related__parent {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--color-gold);
+    text-decoration: none;
+    transition: color var(--dur-micro) ease;
+  }
+
+  .related__parent:hover {
+    color: var(--ink);
+  }
+
+  .rel-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 48em) {
+    .rel-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 72em) {
+    .rel-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .rel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-standard) ease;
+  }
+
+  .rel:hover {
+    border-color: var(--color-gold);
+  }
+
+  .rel__label {
+    font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+    line-height: 1.25;
+  }
+
+  .rel__line {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+</style>
