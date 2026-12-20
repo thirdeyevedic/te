@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import { destinations } from "../data/destinations";
 import { serviceCategories } from "../data/serviceStructure";
+import { CONTACT_EMAIL } from "../data/site";
 
 const title = "Start a Conversation | Third Eye Events";
 const description =
@@ -43,7 +44,7 @@ const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
   />
 
   <section class="section">
-    <form class="container form" method="post" action="/api/enquiry" data-enhanced>
+    <form class="container form" method="post" action="/api/enquiry" data-enhanced data-contact-email={CONTACT_EMAIL}>
       <div class="grid fields">
         <label class="field reveal" style="grid-column: span 4">
           <span class="field-label">Name</span>
@@ -253,7 +254,9 @@ const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
     network: "The connection was interrupted. Kindly write to us directly instead.",
     rate_limited: "You've already sent a few enquiries — please give us a moment, or write to us directly.",
   };
-  const mailto = `hello@thirdeyeevents.com`;
+  const mailto =
+    document.querySelector<HTMLFormElement>("form[data-enhanced]")?.dataset.contactEmail ??
+    "thirdeyeevents@gmail.com";
 
   declare global {
     interface Window {
