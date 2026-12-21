@@ -488,3 +488,18 @@ a:hover .xi--fill {
   position: relative;
   z-index: 2;
 }
+
+/* Semantic captions for imagery whose visible context already carries the
+   name. Keeps the meaning in the accessibility tree without adding a second
+   line of copy to a tightly composed card. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

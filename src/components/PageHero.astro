@@ -2,6 +2,7 @@
 /** Inner-page hero — atmospheric, editorial, restrained */
 import ExperienceImage from "./ExperienceImage.astro";
 import BreadcrumbTrail from "./BreadcrumbTrail.astro";
+import { breadcrumbsForPath } from "../data/breadcrumbMap";
 import type { ImageMetadata } from "astro";
 import type { Crumb } from "../utils/schema";
 
@@ -31,6 +32,10 @@ const {
   flip = false,
 } = Astro.props;
 
+// Bespoke detail pages predate the shared contract. Fill their trail from
+// the route map only when they did not supply one themselves.
+const crumbs = breadcrumbs.length ? breadcrumbs : breadcrumbsForPath(Astro.url.pathname);
+
 // Astro may hand us a resolved ImageMetadata object rather than a URL string
 const imageSrc = typeof image === "string" ? image : image?.src;
 ---
@@ -44,7 +49,7 @@ const imageSrc = typeof image === "string" ? image : image?.src;
     {imageSrc && <ExperienceImage src={imageSrc} alt={heroAlt} fill eager />}
   </div>
   <div class="container phero__content">
-    {breadcrumbs.length > 0 && <BreadcrumbTrail crumbs={breadcrumbs} />}
+    {crumbs.length > 0 && <BreadcrumbTrail crumbs={crumbs} />}
     <p class="eyebrow reveal">{eyebrow}</p>
     <h1 class="display phero__title reveal" style="--reveal-delay: 120ms">{title}</h1>
     {statement && <p class="statement reveal" style="--reveal-delay: 260ms">{statement}</p>}

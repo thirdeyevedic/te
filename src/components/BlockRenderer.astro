@@ -152,6 +152,7 @@ const { blocks } = Astro.props;
                       fill
                       sizes="(min-width: 72em) 30vw, (min-width: 48em) 45vw, 92vw"
                     />
+                    <figcaption class="sr-only">{item.title} — production capability</figcaption>
                   </figure>
                 )}
                 <h2 class="display capability__name">{item.title}</h2>
@@ -226,6 +227,7 @@ const { blocks } = Astro.props;
                       sizes="(min-width: 64em) 55vw, 92vw"
                     />
                     <span class="ph__scrim" aria-hidden="true"></span>
+                    <figcaption class="sr-only">{item.title} — owned IP event visual</figcaption>
                   </figure>
                 </div>
                 <div class="ip__main">

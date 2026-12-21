@@ -67,6 +67,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "planning-management",
         name: "Wedding Planning & Management",
         href: "/weddings/planning-management/",
+        seoTitle: "Wedding Planning & Management in India | Third Eye",
+        seoDescription:
+          "Budgets, timelines, vendors and people — one accountable command, from planning and budgeting to on-ground supervision.",
         heroImage: "/images/about/team-vision.jpg",
         line: "Budgets, timelines, vendors and people — one accountable command.",
         covers: ["Planning and budgeting", "Vendor coordination", "Timeline management", "On-ground supervision"],
@@ -90,6 +93,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "entertainment",
         name: "Wedding Entertainment",
         href: "/weddings/entertainment/",
+        seoTitle: "Wedding Entertainment Planners in India | Third Eye",
+        seoDescription:
+          "Music, performance and artists calibrated to the room — live music, artist management, performance direction and guest experience.",
         heroImage: "/images/ip/concerts-hero.jpg",
         line: "Music, performance and artists calibrated to the room.",
         covers: ["Live music", "Artist management", "Performance direction", "Guest experience"],
@@ -98,6 +104,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "decor-design",
         name: "Wedding Décor & Design",
         href: "/weddings/decor-design/",
+        seoTitle: "Wedding Decor & Design in India | Third Eye",
+        seoDescription:
+          "Spaces composed with meaning — mandaps, florals, light and guest flow, from concept and mood to stage design.",
         heroImage: "/images/signature/floral-entry-hero.jpg",
         line: "Spaces composed with meaning — mandaps, florals, light and flow.",
         covers: ["Concept and mood", "Mandap and stage design", "Florals and lighting", "Guest journey"],
@@ -106,6 +115,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "production-execution",
         name: "Wedding Production & Execution",
         href: "/weddings/production-execution/",
+        seoTitle: "Wedding Production & Execution in India | Third Eye",
+        seoDescription:
+          "Sound, light, stage and show control — the discipline behind the moment, with technical rehearsals and event-day control.",
         heroImage: "/images/ip/index-hero.jpg",
         line: "Sound, light, stage and show control — the discipline behind the moment.",
         covers: ["Stage and set", "Sound and lighting", "Technical rehearsals", "Event-day control"],
@@ -161,6 +173,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "corporate-celebrations",
         name: "Corporate Celebrations",
         href: "/corporate-events/corporate-celebrations/",
+        seoTitle: "Corporate Celebration Events in India | Third Eye",
+        seoDescription:
+          "Milestones, teams and culture — celebrated with intent through theme, entertainment, venue experience and execution.",
         heroImage: "/images/ip/fashion-hero.jpg",
         line: "Milestones, teams and culture — celebrated with intent.",
         covers: ["Theme and format", "Entertainment", "Venue experience", "Execution"],
@@ -180,6 +195,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "brand-activations",
         name: "Brand Activations",
         href: "/corporate-events/brand-activations/",
+        seoTitle: "Brand Activation Events in India | Third Eye",
+        seoDescription:
+          "Brand worlds people can walk into, touch and remember — experience design, installations, staff management and measurement.",
         line: "Brand worlds people can walk into, touch and remember.",
         heroImage: "/images/production/branded-content.jpg",
         covers: ["Experience design", "Installations", "Staff and host management", "Measurement"],
@@ -199,6 +217,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "mice-experiences",
         name: "MICE & Corporate Experiences",
         href: "/corporate-events/mice-experiences/",
+        seoTitle: "MICE Event Management Company in India | Third Eye",
+        seoDescription:
+          "Meetings, incentives, conferences and exhibitions — one continuous experience with delegate journeys, programme design and production control.",
         heroImage: "/images/ip/best-products-hero.jpg",
         line: "Meetings, incentives, conferences and exhibitions — one continuous experience.",
         covers: ["Travel and venue", "Delegate journeys", "Programme design", "Production control"],
@@ -207,6 +228,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "corporate-event-production",
         name: "Corporate Event Production",
         href: "/corporate-events/corporate-event-production/",
+        seoTitle: "Corporate Event Production in India | Third Eye",
+        seoDescription:
+          "The technical backbone — stage, sound, light, video and show control, with rehearsals and on-ground execution.",
         heroImage: "/images/production/index-hero.jpg",
         line: "The technical backbone — stage, sound, light, video and show control.",
         covers: ["Stage and set", "Sound and lighting", "Video and projection", "Show calling"],
@@ -254,6 +278,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "annual-day",
         name: "Annual Day Celebrations",
         href: "/annual-functions/annual-day/",
+        seoTitle: "Annual Day Event Management in India | Third Eye",
+        seoDescription:
+          "An institution year distilled into one credible ceremony — script and awards, stage design, performances and ceremony control.",
         heroImage: "/images/ip/awards-hero.jpg",
         line: "An institution's year, distilled into one credible ceremony.",
         covers: ["Script and awards", "Stage design", "Performances", "Ceremony control"],
@@ -284,6 +311,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "cultural-programmes",
         name: "Cultural Programmes",
         href: "/annual-functions/cultural-programmes/",
+        seoTitle: "Cultural Programme Organisers in India | Third Eye",
+        seoDescription:
+          "Programmes that carry culture, not just fill a running order — curation, artists and troupes, music, narrative and stage flow.",
         heroImage: "/images/ip/devotional-hero.jpg",
         line: "Programmes that carry culture, not just fill a running order.",
         covers: ["Programme curation", "Artists and troupes", "Music and narrative", "Stage flow"],
@@ -292,6 +322,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "entertainment-artist-management",
         name: "Entertainment & Artist Management",
         href: "/annual-functions/entertainment-artist-management/",
+        seoTitle: "Artist Management for Events in India | Third Eye",
+        seoDescription:
+          "The right artists, contracted, briefed and delivered on time — booking, logistics, riders and show coordination.",
         heroImage: "/images/ip/fashion-hero.jpg",
         line: "The right artists, contracted, briefed and delivered on time.",
         covers: ["Artist booking", "Contracts and logistics", "Green room and riders", "Show coordination"],
@@ -300,6 +333,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "technical-production",
         name: "Technical Production & Execution",
         href: "/annual-functions/technical-production/",
+        seoTitle: "Event Technical Production in India | Third Eye",
+        seoDescription:
+          "Rigging, sound, light, video and control — safe, rehearsed and repeatable, with back-of-house command.",
         heroImage: "/images/ip/exhibitions-hero.jpg",
         line: "Rigging, sound, light, video and control — safe, rehearsed, repeatable.",
         covers: ["Rigging and stage", "Sound and lighting", "Video and LED", "Back-of-house control"],

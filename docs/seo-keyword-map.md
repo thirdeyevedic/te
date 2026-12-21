@@ -120,7 +120,7 @@ All copy uses existing, source-backed positioning. No testimonials, client names
 
 ## Out of scope for this pass
 
-- Remaining cluster and IP/production/wedding-experience detail page titles/descriptions.
+- None outstanding: all 22 clusters now carry explicit query-aligned metadata, and the IP/production/destination/wedding-experience detail pages already source their titles and descriptions from their existing data files.
 - Content depth and articles — blocked on real source material.
 - Structured data expansion beyond the existing Service/Organization/Breadcrumb JSON-LD.
 - Any new URL or redirect.
