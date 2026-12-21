@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PageHero from "../../../components/PageHero.astro";
+import BlockRenderer from "../../../components/BlockRenderer.astro";
 import CTA from "../../../components/CTA.astro";
 import { signatureEntries } from "../../../data/signatureEntries";
+import { capabilityRelatedBlock } from "../../../data/pageBlocks";
 import { buildSrcset } from "../../../lib/images";
 
 const title = "Signature Entries — Moments That Define the Wedding | Third Eye Events";
@@ -32,9 +34,15 @@ const entriesJSON = JSON.stringify(signatureEntries.map((e) => ({
 <BaseLayout title={title} description={description} path="/weddings/experiences/">
     <PageHero
       image="/images/weddings/experiences-hero.jpg"
-      eyebrow="Weddings · Signature Entries"
+      eyebrow="Signature Entries"
       title="Moments that define the wedding before it begins."
       statement="An entry is not a walk. It is the first sentence of the story your guests will retell."
+      heroAlt="Signature wedding entry imagery"
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Capabilities" },
+        { label: "Signature Entries" },
+      ]}
     />
 
     <!-- Micro-CTA Header -->
@@ -90,7 +98,16 @@ const entriesJSON = JSON.stringify(signatureEntries.map((e) => ({
       </div>
     </section>
 
-    <CTA />
+    <BlockRenderer blocks={[capabilityRelatedBlock("/weddings/experiences/")]} />
+
+    <CTA
+      title="Begin the Journey"
+      line="Tell us the moment you want to create."
+      primaryHref="/contact/?type=experiences"
+      primaryLabel="Start a Conversation"
+      secondaryHref="/weddings/"
+      secondaryLabel="All Weddings"
+    />
 
 <!-- Full-screen expansion dialog -->
     <dialog class="entry-dialog" id="entry-dialog" aria-label="Signature entry detail">

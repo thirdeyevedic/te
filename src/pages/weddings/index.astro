@@ -1,216 +1,33 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import ExperienceImage from "../../components/ExperienceImage.astro";
-import PageHero from "../../components/PageHero.astro";
-import CTA from "../../components/CTA.astro";
+import PageShell from "../../components/PageShell.astro";
+import { buildWeddingsPillarContract } from "../../data/pageBlocks";
 import { categoryById } from "../../data/serviceStructure";
+import { buildBreadcrumbs } from "../../utils/schema";
+import { ORG_ID } from "../../data/site";
 
 const category = categoryById("weddings")!;
+const contract = buildWeddingsPillarContract(category);
 
 const title = "Weddings — Where Celebration Becomes Experience | Third Eye Events";
 const description =
   "Third Eye weddings move beyond planning: Vedic luxury weddings, destination celebrations across six worlds, concept-driven experiences and signature entries that define the wedding before it begins.";
+
+const structuredData = [
+  buildBreadcrumbs(contract.breadcrumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: category.name,
+    provider: { "@id": ORG_ID },
+    description: category.intro,
+  },
+];
 ---
 
-<BaseLayout title={title} description={description} path="/weddings/">
-  <PageHero
-    image="/images/weddings/index-hero.jpg"
-    eyebrow="Weddings"
-    title="Where celebration becomes experience."
-    statement="Not coordination. Composition — of ritual, place, emotion and precision."
-  />
-
-  <section class="section">
-    <div class="container grid paths">
-      {
-        [
-          {
-            href: "/weddings/vedic/",
-            num: "01",
-            name: "Vedic Weddings",
-            line: "Sacred. Pure. Conscious. Marriage as a sacred sanskar.",
-            image: "/images/weddings/vedic-hero.jpg",
-          },
-          {
-            href: "/weddings/destination/",
-            num: "02",
-            name: "Destination Weddings",
-            line: "Different destinations. Different worlds.",
-            image: "/images/weddings/destination-hero.jpg",
-          },
-          {
-            href: "/weddings/concepts/",
-            num: "03",
-            name: "Wedding Concepts",
-            line: "Locations are common. Concepts create emotion.",
-            image: "/images/weddings/concepts-hero.jpg",
-          },
-          {
-            href: "/weddings/experiences/",
-            num: "04",
-            name: "Signature Entries",
-            line: "Moments that define the wedding before it begins.",
-            image: "/images/weddings/experiences-hero.jpg",
-          },
-        ].map((p, i) => (
-          <a
-            class="path ph ph--imaged reveal"
-            href={p.href}
-            style={`--reveal-delay: ${i * 110}ms`}
-          >
-            <ExperienceImage src={p.image} alt={p.name} fill />
-            <span class="ph__scrim" aria-hidden="true" />
-            <span class="microcopy">{p.num}</span>
-            <h2 class="display path__name">{p.name}</h2>
-            <p class="text-muted">{p.line}</p>
-            <span class="link-line">Enter Experience</span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="section services" aria-labelledby="svc-title">
-    <div class="container">
-      <p class="eyebrow reveal">Wedding services</p>
-      <h2 class="display svc-title reveal" id="svc-title" style="--reveal-delay: 120ms">
-        The complete wedding experience.
-      </h2>
-      <p class="text-muted measure reveal" style="--reveal-delay: 200ms">{category.intro}</p>
-
-      <div class="svc-grid">
-        {
-          category.subsections.map((s, i) => (
-            <a class="svc reveal" href={s.href} style={`--reveal-delay: ${(i % 3) * 80}ms`}>
-              <span class="microcopy svc__num">{String(i + 1).padStart(2, "0")}</span>
-              <h3 class="display svc__name">{s.name}</h3>
-              <p class="text-muted svc__line">{s.line}</p>
-              <span class="link-line">Explore</span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <CTA title="Begin the Journey" />
-
-  <style>
-    .paths {
-      row-gap: 1.25rem;
-    }
-
-    .path {
-      grid-column: span 4;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-      min-height: clamp(16rem, 36vh, 22rem);
-      padding: 1.75rem;
-      border: 1px solid transparent;
-      transition: border-color var(--dur-standard) ease, scale var(--dur-standard) var(--ease-out-expo);
-    }
-
-    /* Full-width when stacked: 36vh (304px) of card for a 350px box. */
-    @media (max-width: 47.99em) {
-      .path {
-        min-height: clamp(12.5rem, 62vw, 16rem);
-      }
-    }
-
-    .path:hover {
-      border-color: var(--color-gold);
-      scale: 1.01;
-    }
-
-    @media (min-width: 48em) {
-      .path {
-        grid-column: span 8;
-      }
-    }
-
-    @media (min-width: 72em) {
-      .path {
-        grid-column: span 6;
-      }
-    }
-
-    .path__name {
-      font-size: clamp(1.7rem, 2.8vw, 2.4rem);
-      margin-block-start: auto;
-    }
-
-    .path p {
-      font-size: 0.95rem;
-    }
-
-    /* Proposed service categories — structural index for Phase 01. */
-    .services {
-      background: linear-gradient(180deg, transparent, rgba(23, 23, 23, 0.55));
-    }
-
-    .svc-title {
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      margin-block: 1rem 0.75rem;
-    }
-
-    .svc-grid {
-      display: grid;
-      gap: 1rem;
-      margin-top: clamp(2rem, 5vw, 3.5rem);
-    }
-
-    @media (min-width: 48em) {
-      .svc-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 72em) {
-      .svc-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    .svc {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      min-height: 12rem;
-      padding: 1.25rem;
-      border: 1px solid var(--line);
-      text-decoration: none;
-      color: inherit;
-      transition: border-color var(--dur-standard) ease, scale var(--dur-standard) var(--ease-out-expo);
-    }
-
-    .svc:hover {
-      border-color: var(--color-gold);
-      scale: 1.01;
-    }
-
-    .svc__num {
-      color: var(--color-gold);
-    }
-
-    .svc__name {
-      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-      line-height: 1.25;
-      margin-block-start: auto;
-    }
-
-    .svc__line {
-      font-size: 0.85rem;
-      line-height: 1.45;
-    }
-
-    .link-line {
-      font-family: var(--font-body);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-gold);
-      margin-top: auto;
-    }
-  </style>
-</BaseLayout>
+<PageShell
+  contract={contract}
+  title={title}
+  description={description}
+  path="/weddings/"
+  structuredData={structuredData}
+/>

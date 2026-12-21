@@ -1,0 +1,48 @@
+---
+/** Shared wrapper for internal pages built from the PageBlock contract. */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import BlockRenderer from "./BlockRenderer.astro";
+import CTA from "./CTA.astro";
+import type { PageContract } from "../data/pageBlocks";
+
+interface Props {
+  contract: PageContract;
+  title: string;
+  description: string;
+  path: string;
+  structuredData?: Record<string, unknown>[];
+}
+
+const { contract, title, description, path, structuredData = [] } = Astro.props;
+const {
+  title: ctaTitle,
+  line: ctaLine,
+  primaryHref,
+  primaryLabel,
+  secondaryHref,
+  secondaryLabel,
+} = contract.cta;
+---
+
+<BaseLayout title={title} description={description} path={path} structuredData={structuredData}>
+  <PageHero
+    eyebrow={contract.eyebrow}
+    title={contract.title}
+    statement={contract.statement}
+    image={contract.hero.src}
+    heroAlt={contract.hero.alt}
+    breadcrumbs={contract.breadcrumbs}
+  />
+
+  <BlockRenderer blocks={contract.blocks} />
+
+  <CTA
+    title={ctaTitle}
+    line={ctaLine}
+    primaryHref={primaryHref}
+    primaryLabel={primaryLabel}
+    secondaryHref={secondaryHref}
+    secondaryLabel={secondaryLabel}
+  />
+</BaseLayout>

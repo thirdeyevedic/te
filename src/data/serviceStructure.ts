@@ -17,6 +17,8 @@ export interface SubService {
   line: string;
   /** Reused only where the existing photograph genuinely depicts the subject. */
   heroImage?: string;
+  /** Semantic alt text for heroImage; falls back to a descriptive label. */
+  heroAlt?: string;
   /** Structural outline; wording is developed in Step 05. */
   covers?: string[];
   /** Detail carried over from an existing page that was re-homed in Phase 01. */
@@ -35,6 +37,8 @@ export interface ServiceCategory {
   href: string;
   intro: string;
   heroImage?: string;
+  /** Semantic alt text for heroImage; falls back to a descriptive label. */
+  heroAlt?: string;
   /** Contextual secondary CTA on category pages. */
   ctaSecondary?: { label: string; href: string };
   subsections: SubService[];

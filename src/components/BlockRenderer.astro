@@ -1,0 +1,1142 @@
+---
+/** Renders PageBlock[] in the shared internal-page contract. */
+import { buildSrcset } from "../lib/images";
+import ExperienceImage from "./ExperienceImage.astro";
+import SemanticFigure from "./SemanticFigure.astro";
+import type { PageBlock } from "../data/pageBlocks";
+
+interface Props {
+  blocks: PageBlock[];
+}
+
+const { blocks } = Astro.props;
+---
+
+{blocks.map((block) => (
+  <Fragment>
+    {
+      block.type === "answer" && (
+      <section class="section section--compact">
+        <div class="container">
+          <p class="eyebrow reveal">{block.title ?? "In brief"}</p>
+          <p class="statement measure reveal" style="--reveal-delay: 120ms">{block.text}</p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    block.type === "serviceGrid" && (
+      <section class="section" aria-label={block.ariaLabel ?? "Services"}>
+        <div class="container">
+          <p class="eyebrow reveal">{block.title ?? "What we do"}</p>
+          {block.note && (
+            <p class="statement measure reveal" style="--reveal-delay: 120ms">{block.note}</p>
+          )}
+          <div class="svc-grid">
+            {block.items.map((item, i) => (
+              <a
+                class="svc reveal ph ph--imaged"
+                href={item.href}
+                style={`--reveal-delay: ${(i % 3) * 90}ms`}
+              >
+                {item.image && (
+                  <span class="svc__visual" aria-hidden="true">
+                    <img
+                      src={item.image}
+                      srcset={buildSrcset(item.image)}
+                      sizes="(min-width: 72em) 22vw, (min-width: 48em) 45vw, 92vw"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                )}
+                {item.number && <span class="svc__num microcopy">{item.number}</span>}
+                <h2 class="display svc__name">{item.title}</h2>
+                <p class="text-muted svc__line">{item.line}</p>
+                <span class="link-line">Explore</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+    {
+      block.type === "pathGrid" && (
+        <section class="section" aria-label={block.ariaLabel ?? "Paths"}>
+          <div class="container">
+            {block.title && <p class="eyebrow reveal">{block.title}</p>}
+            <div class="path-grid">
+              {block.items.map((item, i) => (
+                <a
+                  class="path ph ph--imaged reveal"
+                  href={item.href}
+                  style={`--reveal-delay: ${i * 110}ms`}
+                >
+                  <div class="path__media" aria-hidden="true">
+                    <img
+                      src={item.image}
+                      srcset={buildSrcset(item.image ?? "")}
+                      sizes="(min-width: 72em) 45vw, 92vw"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <span class="ph__scrim" aria-hidden="true"></span>
+                  {item.number && <span class="microcopy">{item.number}</span>}
+                  <h2 class="display path__name">{item.title}</h2>
+                  <p class="text-muted">{item.line}</p>
+                  <span class="link-line">Enter Experience</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      block.type === "worldGrid" && (
+        <section class="section" aria-label={block.ariaLabel ?? "Worlds"}>
+          <div class="container">
+            {block.title && <p class="eyebrow reveal">{block.title}</p>}
+            <div class="world-grid">
+              {block.items.map((item, i) => (
+                <a
+                  class="world reveal"
+                  href={item.href}
+                  style={`--reveal-delay: ${(i % 3) * 110}ms${item.viewTransitionName ? `; view-transition-name: ${item.viewTransitionName}` : ""}`}
+                >
+                  <div class="world__media" aria-hidden="true">
+                    <ExperienceImage
+                      src={item.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 72em) 30vw, (min-width: 48em) 45vw, 92vw"
+                    />
+                    <span class="ph__scrim" aria-hidden="true"></span>
+                  </div>
+                  <div class="world__content">
+                    {item.note && <span class="microcopy">{item.note}</span>}
+                    <h2 class="display world__name">{item.title}</h2>
+                    <p class="statement world__tagline">{item.line}</p>
+                    <span class="link-line">Enter Experience</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      block.type === "capabilityGrid" && (
+        <section class="section services" aria-label={block.ariaLabel ?? "Capabilities"}>
+          <div class="container capability-grid">
+            {block.items.map((item, i) => (
+              <article
+                class="capability reveal"
+                id={item.id}
+                style={`--reveal-delay: ${(i % 3) * 90}ms`}
+              >
+                {item.image && (
+                  <figure class="capability__visual">
+                    <ExperienceImage
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(min-width: 72em) 30vw, (min-width: 48em) 45vw, 92vw"
+                    />
+                  </figure>
+                )}
+                <h2 class="display capability__name">{item.title}</h2>
+                <ul role="list">
+                  {item.items.map((entry) => <li>{entry}</li>)}
+                </ul>
+                {item.note && <p class="microcopy capability__note">{item.note}</p>}
+              </article>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      block.type === "networkChain" && (
+        <section class="section-lg network atmosphere-radial" aria-label={block.title ?? "Network"}>
+          <div class="container">
+            <h2 class="eyebrow reveal">{block.title ?? "The Execution Network"}</h2>
+            <p class="display network__line reveal" style="--reveal-delay: 120ms">{block.line}</p>
+            <ol role="list" class="chain">
+              {block.items.map((item, i) => (
+                <li class="chain__node reveal" style={`--reveal-delay: ${i * 70}ms`}>
+                  <span class="microcopy">{String(i + 1).padStart(2, "0")}</span>
+                  <span class="display chain__label">{item.label}</span>
+                </li>
+              ))}
+            </ol>
+            {block.note && (
+              <p class="text-muted measure network__note reveal" style="--reveal-delay: 500ms">
+                {block.note}
+              </p>
+            )}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      block.type === "whyGrid" && (
+        <section class="section why">
+          <div class="container why-grid">
+            {block.items.map((item, i) => (
+              <article class="why__item reveal" style={`--reveal-delay: ${i * 80}ms`}>
+                <h2 class="display-small">{item.title}</h2>
+                <p class="text-muted">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      block.type === "ipPortfolio" && (
+        <section class="section portfolio" aria-label={block.ariaLabel ?? "IP portfolio"}>
+          <div class="container">
+            <p class="eyebrow reveal">{block.title ?? "The IP portfolio"}</p>
+            {block.items.map((item, i) => (
+              <a
+                class="ip reveal"
+                href={item.href}
+                id={item.id}
+                style={`--reveal-delay: ${(i % 3) * 60}ms`}
+              >
+                <div class="ip__visual-wrapper">
+                  <figure class="ip__visual">
+                    <ExperienceImage
+                      src={item.image}
+                      alt={item.alt ?? item.title}
+                      fill
+                      sizes="(min-width: 64em) 55vw, 92vw"
+                    />
+                    <span class="ph__scrim" aria-hidden="true"></span>
+                  </figure>
+                </div>
+                <div class="ip__main">
+                  <span class="microcopy ip__num">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 class="display ip__name">{item.title}</h2>
+                  <p class="text-muted measure ip__description">{item.description}</p>
+                </div>
+                <div class="ip__details">
+                  <dl class="ip__meta">
+                    {item.meta.map((meta) => (
+                      <div class="meta-row">
+                        <dt>{meta.label}</dt>
+                        <dd>{meta.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+  {
+    block.type === "scope" && (
+      <section class="section section--compact" aria-labelledby="covers-title">
+        <div class="container">
+          <p class="eyebrow reveal" id="covers-title">{block.title ?? "What this covers"}</p>
+          {block.detail && <p class="statement measure reveal">{block.detail}</p>}
+          {block.items && (
+            <ul role="list" class="covers">
+              {block.items.map((item, i) => (
+                <li class="reveal" style={`--reveal-delay: ${i * 80}ms`}>{item}</li>
+              ))}
+            </ul>
+          )}
+          {block.meta && (
+            <dl class="svc-meta reveal">
+              {block.meta.map((m) => (
+                <div>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    block.type === "process" && (
+      <section class="section section--compact">
+        <div class="container">
+          <p class="eyebrow reveal">{block.title ?? "How it runs"}</p>
+          <ol role="list" class="steps">
+            {block.steps.map((step, i) => (
+              <li class="reveal" style={`--reveal-delay: ${i * 70}ms`}>
+                <span class="microcopy">{String(i + 1).padStart(2, "0")}</span>
+                <h2 class="display">{step.title}</h2>
+                <p class="text-muted">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    block.type === "proof" && (
+      <section class="section section--compact">
+        <div class="container">
+          <p class="eyebrow reveal">{block.title ?? "Proof"}</p>
+          <p class="statement measure reveal" style="--reveal-delay: 120ms">{block.text}</p>
+          <div class="proof-grid">
+            {block.visuals.map((visual, i) => (
+              <div class="reveal" style={`--reveal-delay: ${i * 80}ms`}>
+                <SemanticFigure visual={visual} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    block.type === "related" && (
+      <section class="section related" aria-label={block.ariaLabel ?? "Related"}>
+        <div class="container">
+          {block.parent && (
+            <div class="related__head">
+              <p class="eyebrow reveal">Back to parent</p>
+              <a class="display related__parent reveal" href={block.parent.href}>{block.parent.label}</a>
+            </div>
+          )}
+          <p class="eyebrow reveal" style={block.parent ? "--reveal-delay: 120ms" : undefined}>
+            {block.title ?? "Explore"}
+          </p>
+          <div class="rel-grid">
+            {block.items.map((item, i) => (
+              <a class="rel reveal" href={item.href} style={`--reveal-delay: ${i * 70}ms`}>
+                {item.note && <span class="microcopy">{item.note}</span>}
+                <span class="display rel__label">{item.label}</span>
+                {item.description && <span class="text-muted rel__line">{item.description}</span>}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    block.type === "faq" && (
+      <section class="section section--compact">
+        <div class="container">
+          <p class="eyebrow reveal">{block.title ?? "Questions"}</p>
+          <div class="faq">
+            {block.items.map((item, i) => (
+              <details class="reveal" style={`--reveal-delay: ${i * 60}ms`}>
+                <summary>{item.question}</summary>
+                <p class="text-muted">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    block.type === "factStrip" && (
+      <section class="section section--compact">
+        <div class="container">
+          <p class="eyebrow reveal">{block.title ?? "At a glance"}</p>
+          <dl class="svc-meta reveal">
+            {block.items.map((m) => (
+              <div>
+                <dt>{m.label}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    block.type === "media" && (
+      <section class="section section--compact">
+        <div class="container">
+          <p class="eyebrow reveal">{block.title ?? "Watch"}</p>
+          <video class="media" src={block.src} poster={block.poster} controls preload="none"></video>
+          <p class="text-muted media__caption">{block.caption}</p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    block.type === "timeline" && (
+      <section class="section section--compact">
+        <div class="container">
+          <p class="eyebrow reveal">{block.title ?? "Sequence"}</p>
+          <ol role="list" class="steps">
+            {block.items.map((step, i) => (
+              <li class="reveal" style={`--reveal-delay: ${i * 70}ms`}>
+                <span class="microcopy">{step.title}</span>
+                <p class="text-muted">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+    {
+      block.type === "articleList" && (
+        <section class="section section--compact">
+          <div class="container">
+            <p class="eyebrow reveal">{block.title ?? "From the journal"}</p>
+            <div class="rel-grid">
+              {block.items.map((item, i) => (
+                <a class="rel reveal" href={item.href} style={`--reveal-delay: ${i * 70}ms`}>
+                  <span class="display rel__label">{item.label}</span>
+                  {item.note && <span class="microcopy">{item.note}</span>}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+  </Fragment>
+))}
+
+<style>
+  .svc-grid,
+  .rel-grid,
+  .proof-grid,
+  .path-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .svc-grid {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  @media (min-width: 48em) {
+    .svc-grid,
+    .rel-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 72em) {
+    .svc-grid,
+    .rel-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 56em) {
+    .related .rel-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .path-grid {
+    row-gap: 1.25rem;
+  }
+
+  .path {
+    position: relative;
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-height: clamp(16rem, 36vh, 22rem);
+    padding: 1.75rem;
+    overflow: hidden;
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-standard) ease, scale var(--dur-standard) var(--ease-out-expo);
+  }
+
+  .path__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .path__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.72) saturate(0.9);
+  }
+
+  .path .ph__scrim {
+    z-index: 1;
+  }
+
+  .path > :not(.path__media):not(.ph__scrim) {
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (max-width: 47.99em) {
+    .path {
+      min-height: clamp(12.5rem, 62vw, 16rem);
+    }
+  }
+
+  @media (min-width: 48em) {
+    .path {
+      grid-column: span 8;
+    }
+  }
+
+  @media (min-width: 72em) {
+    .path {
+      grid-column: span 6;
+    }
+  }
+
+  .path:hover {
+    border-color: var(--color-gold);
+    scale: 1.01;
+  }
+
+  .path__name {
+    font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+    margin-block-start: auto;
+  }
+
+  .path p {
+    font-size: 0.95rem;
+  }
+
+  .svc {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: clamp(13rem, 26vw, 17rem);
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-standard) ease, scale var(--dur-standard) var(--ease-out-expo);
+  }
+
+  .svc:hover {
+    border-color: var(--color-gold);
+    scale: 1.01;
+  }
+
+  .svc__visual {
+    display: block;
+    height: clamp(5.5rem, 11vw, 8rem);
+    margin: -1.5rem -1.5rem 0.4rem;
+    overflow: hidden;
+    background: var(--bg-raised);
+  }
+
+  .svc__visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.72) saturate(0.9);
+    transition: filter var(--dur-standard) ease, scale var(--dur-standard) var(--ease-out-expo);
+  }
+
+  .svc:hover .svc__visual img {
+    filter: brightness(0.9) saturate(1);
+    scale: 1.04;
+  }
+
+  .svc__num {
+    color: var(--color-gold);
+  }
+
+  .svc__name {
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    margin-block-start: auto;
+    line-height: 1.2;
+  }
+
+  .svc__line {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .link-line {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-top: auto;
+  }
+
+  .covers {
+    display: grid;
+    gap: 0;
+    margin-top: 2rem;
+  }
+
+  .covers li {
+    position: relative;
+    padding: 1.15rem 0 1.15rem 1.6rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-muted);
+  }
+
+  .covers li:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .covers li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.9em;
+    width: 0.75em;
+    height: 1px;
+    background: var(--color-gold);
+  }
+
+  .svc-meta {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 2.5rem;
+    max-width: 46ch;
+  }
+
+  .svc-meta div {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    border-top: 1px solid var(--line);
+    padding-top: 0.8rem;
+  }
+
+  .svc-meta dt {
+    min-width: 6.5rem;
+    color: var(--ink-faint);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .svc-meta dd {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+
+  .related {
+    background: linear-gradient(180deg, transparent, rgba(23, 23, 23, 0.55));
+  }
+
+  .related__head {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .related__parent {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--color-gold);
+    text-decoration: none;
+    transition: color var(--dur-micro) ease;
+  }
+
+  .related__parent:hover {
+    color: var(--ink);
+  }
+
+  .rel-grid {
+    margin-top: 1.5rem;
+  }
+
+  .related .rel-grid {
+    margin-top: 0;
+  }
+
+  .rel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-standard) ease;
+  }
+
+  .rel:hover {
+    border-color: var(--color-gold);
+  }
+
+  .rel__label {
+    font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+    line-height: 1.25;
+  }
+
+  .rel__line {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .steps {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .steps li {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .faq {
+    margin-top: 2rem;
+  }
+
+  .faq details {
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .faq summary {
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  .faq p {
+    margin-top: 0.75rem;
+  }
+
+  .proof-grid {
+    margin-top: 2rem;
+  }
+
+  .media {
+    width: 100%;
+    margin-top: 2rem;
+    background: var(--bg-raised);
+  }
+
+  .media__caption {
+    margin-top: 0.75rem;
+  }
+
+  /* ---------- Capability blocks ----------
+     These five blocks are the reusable forms of layouts that used to live
+     only in /production, /destinations and /ip-events. Shared spine, custom
+     blocks: the wrapper is the contract, the composition stays specific. */
+
+  .world-grid,
+  .capability-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  @media (min-width: 48em) {
+    .world-grid,
+    .capability-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      row-gap: 2rem;
+    }
+  }
+
+  @media (min-width: 72em) {
+    .world-grid,
+    .capability-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  /* Destination worlds */
+  .world {
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    min-height: clamp(22rem, 45vh, 30rem);
+    position: relative;
+    overflow: hidden;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: border-color 0.4s var(--ease-in-out-soft), transform 0.4s var(--ease-in-out-soft);
+    text-decoration: none;
+    z-index: 1;
+  }
+
+  /* Stacked full-width on a phone, so 45vh made every card taller than the
+     column it sat in. Width-driven, matching the existing destination page. */
+  @media (max-width: 47.99em) {
+    .world {
+      min-height: clamp(17rem, 78vw, 20rem);
+    }
+  }
+
+  .world:hover {
+    border-color: var(--color-gold);
+    transform: translateY(-4px);
+  }
+
+  .world__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    transition: transform 0.8s var(--ease-in-out-soft);
+    pointer-events: none;
+  }
+
+  .world:hover .world__media {
+    transform: scale(1.05);
+  }
+
+  .world .ph__scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .world__content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    background: linear-gradient(
+      to top,
+      rgba(10, 10, 10, 0.9) 0%,
+      rgba(10, 10, 10, 0.4) 40%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .world__name {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    margin-block-start: 0.5rem;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  .world__tagline {
+    font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+    margin-bottom: 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 300px;
+  }
+
+  .world .link-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.3s ease;
+  }
+
+  .world:hover .link-line {
+    gap: 1rem;
+  }
+
+  @media (min-width: 48em) {
+    .world {
+      grid-column: span 8;
+    }
+  }
+
+  @media (min-width: 72em) {
+    .world {
+      grid-column: span 4;
+    }
+  }
+
+  /* Production capability cards */
+  .capability {
+    grid-column: span 4;
+    padding: 1.75rem;
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
+  }
+
+  @media (min-width: 48em) {
+    .capability {
+      grid-column: span 8;
+    }
+  }
+
+  @media (min-width: 72em) {
+    .capability {
+      grid-column: span 4;
+    }
+  }
+
+  .capability__visual {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    margin: -1.75rem -1.75rem 0;
+  }
+
+  .capability__name {
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  }
+
+  .capability ul li {
+    position: relative;
+    padding-inline-start: 1.3rem;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    padding-block: 0.22rem;
+  }
+
+  .capability ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.95em;
+    width: 0.5em;
+    height: 1px;
+    background: var(--color-gold);
+  }
+
+  .capability__note {
+    margin-block-start: auto;
+  }
+
+  /* Execution network */
+  .network__line {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    margin-block: 1.4rem 3rem;
+  }
+
+  .chain {
+    margin-bottom: 1.5rem;
+  }
+
+  .chain__node {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    padding-block: 1.3rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .chain__node:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .chain__label {
+    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+    color: var(--ink-muted);
+    transition: color var(--dur-micro) ease;
+  }
+
+  .chain__node:hover .chain__label {
+    color: var(--color-gold);
+  }
+
+  /* Why IP */
+  .why-grid {
+    display: grid;
+    gap: 2.5rem;
+    row-gap: 4rem;
+  }
+
+  @media (min-width: 56em) {
+    .why-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .why__item {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .why__item h2 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.75rem;
+    color: #fff;
+  }
+
+  .why__item p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* IP portfolio */
+  .portfolio {
+    background: linear-gradient(180deg, transparent, rgba(15, 15, 15, 0.6));
+    padding-block: 4rem 0;
+  }
+
+  .ip {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
+    transition: background 0.4s var(--ease-in-out-soft);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .ip:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .ip:last-of-type {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .ip__visual-wrapper {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+  }
+
+  .ip__visual {
+    position: relative;
+    aspect-ratio: 21 / 9;
+    margin: 0;
+    overflow: hidden;
+    transition: transform 0.8s var(--ease-in-out-soft);
+  }
+
+  .ip:hover .ip__visual {
+    transform: scale(1.05);
+  }
+
+  .ip .ph__scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  @media (min-width: 48em) {
+    .ip__visual {
+      aspect-ratio: 16 / 5;
+    }
+  }
+
+  .ip__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ip__num {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+
+  .ip__name {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  .ip__description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 600px;
+  }
+
+  .ip__details {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ip__meta {
+    margin: 0;
+    display: grid;
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding-bottom: 0.4rem;
+  }
+
+  .meta-row dt {
+    min-width: 7rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+
+  .meta-row dd {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+  }
+
+  @media (min-width: 64em) {
+    .ip {
+      grid-template-columns: 1.4fr 1.2fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .ip__details {
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+    }
+  }
+</style>

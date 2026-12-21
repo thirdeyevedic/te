@@ -58,3 +58,10 @@ export const founderTimeline: Milestone[] = [
     detail: "India’s first Vedic Luxury Wedding Company and multi-domain experience powerhouse. Weddings, IP events, production ecosystems, cultural platforms. From personal rituals to national impact.",
   },
 ];
+
+/** Reusable studio-scale facts, sourced from the Achievements milestone above. */
+export const studioProofFacts = [
+  { label: "Events executed", value: "500+" },
+  { label: "Stage performances", value: "1000+" },
+  { label: "Ground-level experience", value: "13+ years" },
+];

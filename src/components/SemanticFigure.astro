@@ -1,0 +1,70 @@
+---
+/** Meaning-bearing image with alt, caption, role and entity. */
+import ExperienceImage from "./ExperienceImage.astro";
+import type { VisualSemantic } from "../data/pageBlocks";
+
+interface Props {
+  visual: VisualSemantic;
+  sizes?: string;
+  eager?: boolean;
+  fill?: boolean;
+  hideCaption?: boolean;
+  class?: string;
+}
+
+const {
+  visual,
+  sizes = "(min-width: 72em) 45vw, 92vw",
+  eager = false,
+  fill = false,
+  hideCaption = false,
+  class: className = "",
+} = Astro.props;
+---
+
+<figure class:list={["sem-figure", className]}>
+  <div class="sem-figure__media">
+    <ExperienceImage
+      src={visual.src}
+      alt={visual.alt}
+      sizes={sizes}
+      eager={eager}
+      fill={fill}
+    />
+  </div>
+  {!hideCaption && (
+    <figcaption class="sem-figure__caption">
+      <span class="microcopy sem-figure__role">{visual.role} · {visual.entity}</span>
+      <span class="text-muted sem-figure__text">{visual.caption}</span>
+      {visual.href && <a class="link-line" href={visual.href}>Explore</a>}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .sem-figure {
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .sem-figure__media {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-raised);
+  }
+
+  .sem-figure__caption {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .sem-figure__role {
+    color: var(--color-gold);
+  }
+
+  .sem-figure__text {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+</style>

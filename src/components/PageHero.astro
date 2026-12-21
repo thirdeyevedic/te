@@ -11,6 +11,8 @@ interface Props {
   statement?: string;
   /** Imagery when supplied; atmospheric fallback otherwise */
   image?: string | ImageMetadata;
+  /** Semantic alt text for the supplied image. */
+  heroAlt?: string;
   /** Shared-element transition name pairing this hero with its listing card */
   transitionName?: string;
   breadcrumbs?: Crumb[];
@@ -18,8 +20,16 @@ interface Props {
       faces out of the composition — corrects orientation, never the asset. */
   flip?: boolean;
 }
-const { eyebrow, title, statement, image, transitionName, breadcrumbs = [], flip = false } =
-  Astro.props;
+const {
+  eyebrow,
+  title,
+  statement,
+  image,
+  heroAlt = "Cinematic hero imagery",
+  transitionName,
+  breadcrumbs = [],
+  flip = false,
+} = Astro.props;
 
 // Astro may hand us a resolved ImageMetadata object rather than a URL string
 const imageSrc = typeof image === "string" ? image : image?.src;
@@ -31,7 +41,7 @@ const imageSrc = typeof image === "string" ? image : image?.src;
     aria-hidden="true"
     style={transitionName ? `view-transition-name: ${transitionName}` : undefined}
   >
-    {imageSrc && <ExperienceImage src={imageSrc} alt="Cinematic hero imagery" fill eager />}
+    {imageSrc && <ExperienceImage src={imageSrc} alt={heroAlt} fill eager />}
   </div>
   <div class="container phero__content">
     {breadcrumbs.length > 0 && <BreadcrumbTrail crumbs={breadcrumbs} />}
