@@ -367,24 +367,29 @@ Examples:
 
 No URL changes occur in Phases 1-8.
 
-**Implementation status (2026-12-21): Phases 1–3 complete and live.**
-Phases 1–3 and the menu-focus realignment are gated green on `check:all`, a
-clean 98-route build, a 9,845-link internal audit (0 broken), the growth probe
-(15/15), the mobile probe (63 touched routes at 360×800 / 390×844 /
-768×1024 / 1440×900) and the spacing probe (63 routes, 0 large gaps, 0 hidden
-reveals). The subservice templates already render through the shared contract
-from Phase 1; Phase 4 remains a per-page content and visual-semantics audit.
-Committed as `e02facb`, pushed to `main`, deployed by GitHub Actions run #21
-("Deploy to Cloudflare Pages", completed successfully), and smoke-tested live:
-the new Signature Entries breadcrumb/hero alt and the four-peer footer line are
-present, GA4 reports zero CSP violations and the live CSP probe passes all
-public routes. The `/admin/` entry of the CSP probe times out waiting for
-`networkidle`, but the route itself returns HTTP 200 in under a second.
+**Implementation status (2026-12-21): Phases 1–4 complete and live.**
+Phases 1–4, the menu-focus realignment, the per-page UI/UX audit and the
+accessibility pass are green on `check:all`, a clean 98-route build, a
+9,901-link internal audit (0 broken), the growth probe (15/15), the mobile probe
+(98/98 routes at 360×800 / 390×844 / 768×1024 / 1440×900), the spacing probe
+(98/98 routes, 0 large gaps, 0 hidden reveals), axe (0 violations across 98
+routes) and a manual keyboard/dialog/nav check (16/16). Findings are recorded
+in `docs/ui-ux-audit-2026-12-21.md`. The subservice templates already render
+through the shared contract from Phase 1.
 
-SEO optimisation has **not** been done. Technical SEO basics exist (canonicals,
-sitemap, JSON-LD, redirects, crawlable static HTML), but keyword research,
-query mapping, title/meta optimisation, GSC indexing requests and content depth
-are still outstanding.
+Final commit `eaee6a6`, pushed to `main`, deployed by GitHub Actions run #25
+("Complete UI UX audit, accessibility and metadata passes", completed
+successfully in 55s) and smoke-tested live: the new breadcrumbs, semantic
+captions and metadata are serving; GA4 reports zero CSP violations and the live
+CSP probe passes all public routes. The `/admin/` entry of the CSP probe times
+out waiting for `networkidle`, but the route itself returns HTTP 200 in under a
+second.
+
+SEO technical work is now in place: query mapping, long-tail targets, explicit
+metadata for all 22 clusters and the seven priority pages, and the detail-page
+metadata already sourced from data files. Still outstanding are GSC-side
+actions (sitemap submission, indexing, Page Indexing checks, GSC→GA4 link),
+real GSC baseline data, content depth and the gated merge candidates.
 
 ---
 
