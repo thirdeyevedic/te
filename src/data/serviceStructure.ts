@@ -24,6 +24,9 @@ export interface SubService {
   /** Detail carried over from an existing page that was re-homed in Phase 01. */
   detail?: string;
   meta?: { label: string; value: string }[];
+  /** Query-aligned SEO metadata for long-tail cluster targets. */
+  seoTitle?: string;
+  seoDescription?: string;
   /** True when the destination is an existing, already-built page. */
   existing?: boolean;
 }
@@ -128,6 +131,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "conferences-meetings",
         name: "Conferences & Meetings",
         href: "/corporate-events/conferences-meetings/",
+        seoTitle: "Conference & Meeting Event Planners India | Third Eye",
+        seoDescription:
+          "Agenda, stage, AV and delegate experience in one system — conferences and meetings executed across India.",
         heroImage: "/images/ip/exhibitions-hero.jpg",
         line: "Agenda, stage, AV and delegate experience in one system.",
         covers: ["Agenda design", "Stage and AV", "Delegate experience", "On-ground management"],
@@ -136,6 +142,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "product-launches",
         name: "Product Launches",
         href: "/corporate-events/product-launches/",
+        seoTitle: "Product Launch Event Organisers India | Third Eye",
+        seoDescription:
+          "Commercial and automobile launches staged as products, not decoration — reveal choreography, press flow and technical production.",
         line: "Commercial and automobile launches staged as products, not decoration.",
         heroImage: "/images/ip/automotive-hero.jpg",
         detail:
@@ -160,6 +169,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "award-ceremonies",
         name: "Award Ceremonies",
         href: "/corporate-events/award-ceremonies/",
+        seoTitle: "Award Ceremony Organisers India | Third Eye Events",
+        seoDescription:
+          "Recognition staged with gravity — ceremony scripting, stage and lighting, award reveal and guest management.",
         line: "Recognition staged with gravity — script, reveal rhythm and discipline.",
         heroImage: "/images/ip/awards-hero.jpg",
         covers: ["Ceremony scripting", "Stage and lighting", "Award reveal", "Guest management"],
@@ -176,6 +188,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "exhibitions",
         name: "Exhibitions",
         href: "/corporate-events/exhibitions/",
+        seoTitle: "Exhibition Design & Execution Company India | Third Eye",
+        seoDescription:
+          "Stalls and exhibition worlds designed around flow, dwell and discovery — booth architecture, graphics, build and operations.",
         line: "Stalls and exhibition worlds designed around flow, dwell and discovery.",
         heroImage: "/images/ip/exhibitions-hero.jpg",
         covers: ["Booth architecture", "Visitor flow", "Graphics and media", "Build and operations"],
@@ -217,6 +232,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "school-annual-functions",
         name: "School Annual Functions",
         href: "/annual-functions/school-annual-functions/",
+        seoTitle: "School Annual Function Organisers India | Third Eye",
+        seoDescription:
+          "Annual days built around children, stage discipline and proud families — programme design, rehearsals, costume and show execution.",
         heroImage: "/images/about/hero.jpg",
         line: "Annual days built around children, stage discipline and proud families.",
         covers: ["Programme design", "Rehearsals", "Costume and makeup", "Show execution"],
@@ -225,6 +243,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "college-festivals",
         name: "College Festivals & Cultural Events",
         href: "/annual-functions/college-festivals/",
+        seoTitle: "College Festival Event Management Company | Third Eye",
+        seoDescription:
+          "Multi-day festivals with stages, artists, logistics and crowd flow — festival format, artist coordination and on-ground management.",
         heroImage: "/images/ip/concerts-hero.jpg",
         line: "Multi-day festivals with stages, artists, logistics and crowd flow.",
         covers: ["Festival format", "Multiple stages", "Artist coordination", "Crowd management"],
@@ -241,6 +262,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "stage-performances",
         name: "Stage Performances",
         href: "/annual-functions/stage-performances/",
+        seoTitle: "Annual Day Stage Performance Planners | Third Eye",
+        seoDescription:
+          "Performance direction drawn from three hundred-plus stages — concept and blocking, choreography, lighting, sound and cue control.",
         line: "Performance direction drawn from three hundred-plus stages.",
         heroImage: "/images/about/archival-dance.jpg",
         covers: ["Concept and blocking", "Choreography", "Lighting and sound", "Cue control"],
@@ -249,6 +273,9 @@ export const serviceCategories: ServiceCategory[] = [
         slug: "choreography-dance",
         name: "Choreography & Dance Productions",
         href: "/annual-functions/choreography-dance/",
+        seoTitle: "Choreography for Annual Functions | Third Eye Events",
+        seoDescription:
+          "Dance as storytelling — rehearsed, drilled and performed with precision, with costume, formation and performance direction.",
         heroImage: "/images/about/story-hero.jpg",
         line: "Dance as storytelling — rehearsed, drilled and performed with precision.",
         covers: ["Choreography", "Rehearsal schedule", "Costume and formation", "Performance direction"],

@@ -77,7 +77,7 @@ Long-tail queries are mapped to the pages that already exist. No new URL is need
 | documentary production support India | `/production/documentaries/` |
 | ad shoot production coordination India | `/production/ad-shoots/` |
 
-These long-tail targets are the next on-page pass after the seven priority pages. The cluster pages already carry their service name and category in the title, so the main work is tightening descriptions and adding query-specific proof where real data exists.
+These long-tail targets are the on-page pass after the seven priority pages. Explicit query-aligned metadata was applied to the eight clusters with a direct long-tail target, and the three dedicated wedding pages below. All other clusters fall back to a generated title/description that includes the service name and category.
 
 ## Titles and descriptions applied
 
@@ -93,6 +93,22 @@ All copy uses existing, source-backed positioning. No testimonials, client names
 | `/ip-events/` | Owned IP Events & Experience Platforms in India \| Third Eye | Owned, designed and delivered IP Events: repeatable formats, brandable experiences and scalable platforms across cities and sectors. |
 | `/production/` | Film Production Facilitation in India \| Third Eye Events | Execution partner for film and content production — locations, crews, equipment, logistics and schedules across India. |
 
+### Cluster and wedding detail pages applied
+
+| Page | Title |
+|---|---|
+| `/corporate-events/conferences-meetings/` | Conference & Meeting Event Planners India \| Third Eye |
+| `/corporate-events/product-launches/` | Product Launch Event Organisers India \| Third Eye |
+| `/corporate-events/award-ceremonies/` | Award Ceremony Organisers India \| Third Eye Events |
+| `/corporate-events/exhibitions/` | Exhibition Design & Execution Company India \| Third Eye |
+| `/annual-functions/school-annual-functions/` | School Annual Function Organisers India \| Third Eye |
+| `/annual-functions/college-festivals/` | College Festival Event Management Company \| Third Eye |
+| `/annual-functions/stage-performances/` | Annual Day Stage Performance Planners \| Third Eye |
+| `/annual-functions/choreography-dance/` | Choreography for Annual Functions \| Third Eye Events |
+| `/weddings/vedic/` | Vedic Wedding Planner in India \| Third Eye Events |
+| `/weddings/destination/` | Destination Wedding Planner for NRI Weddings \| Third Eye |
+| `/weddings/concepts/` | Luxury Destination Wedding Concepts \| Third Eye Events |
+
 ## GSC actions (must be done in the Search Console UI)
 
 1. Confirm the **domain-level property**, not a URL-prefix property.
@@ -104,7 +120,7 @@ All copy uses existing, source-backed positioning. No testimonials, client names
 
 ## Out of scope for this pass
 
-- Cluster and detail page titles/descriptions (still generic).
+- Remaining cluster and IP/production/wedding-experience detail page titles/descriptions.
 - Content depth and articles — blocked on real source material.
 - Structured data expansion beyond the existing Service/Organization/Breadcrumb JSON-LD.
 - Any new URL or redirect.
