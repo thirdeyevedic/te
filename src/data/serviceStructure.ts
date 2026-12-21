@@ -36,6 +36,9 @@ export interface ServiceCategory {
   statement: string;
   href: string;
   intro: string;
+  /** Query-aligned SEO metadata. Falls back to the editorial fields above. */
+  seoTitle?: string;
+  seoDescription?: string;
   heroImage?: string;
   /** Semantic alt text for heroImage; falls back to a descriptive label. */
   heroAlt?: string;
@@ -115,6 +118,9 @@ export const serviceCategories: ServiceCategory[] = [
     href: "/corporate-events/",
     intro:
       "Commercial and institutional events built around a clear objective — audience, message, moment and measurable delivery.",
+    seoTitle: "Corporate Event Management Company in India | Third Eye",
+    seoDescription:
+      "Conferences, product launches, award ceremonies and exhibitions, executed with one accountable team across India.",
     heroImage: "/images/ip/index-hero.jpg",
     ctaSecondary: { label: "Explore Production", href: "/production/" },
     subsections: [
@@ -201,6 +207,9 @@ export const serviceCategories: ServiceCategory[] = [
     href: "/annual-functions/",
     intro:
       "Planning and executing institutional celebrations and performances, from the first rehearsal to the final bow.",
+    seoTitle: "Annual Function Organisers in India | Third Eye Events",
+    seoDescription:
+      "School annual functions, college festivals and stage performances — planned, produced and executed end to end.",
     heroImage: "/images/about/team-vision.jpg",
     ctaSecondary: { label: "Explore Stage Performances", href: "/annual-functions/stage-performances/" },
     subsections: [

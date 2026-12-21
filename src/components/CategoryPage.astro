@@ -26,8 +26,8 @@ const structuredData = [
 
 <PageShell
   contract={contract}
-  title={`${category.name} — ${category.statement} | Third Eye Events`}
-  description={category.intro}
+  title={category.seoTitle ?? `${category.name} — ${category.statement} | Third Eye Events`}
+  description={category.seoDescription ?? category.intro}
   path={category.href}
   structuredData={structuredData}
 />
