@@ -61,7 +61,7 @@ const sectionsAttr = (sections: string[]) => sections.join("|");
                     <ul role="list">
                       {secondaryLinks.map((item) => (
                         <li>
-                          <a href={item.href}>
+                          <a href={item.href} class="capability-link" data-sections={item.href}>
                             <span>{item.name}</span>
                             <small>{item.note}</small>
                           </a>
@@ -121,7 +121,7 @@ const sectionsAttr = (sections: string[]) => sections.join("|");
               <span class="overlay-group__label" aria-hidden="true">Also from Third Eye</span>
               <ul role="list">
                 {secondaryLinks.map((item) => (
-                  <li><a href={item.href}>{item.name}</a></li>
+                  <li><a href={item.href} class="capability-link" data-sections={item.href}>{item.name}</a></li>
                 ))}
               </ul>
             </div>
@@ -254,7 +254,7 @@ const sectionsAttr = (sections: string[]) => sections.join("|");
     };
     const path = norm(location.pathname);
     document
-      .querySelectorAll<HTMLElement>(".nav-link, .overlay-link, .overlay-group__summary")
+      .querySelectorAll<HTMLElement>(".nav-link, .overlay-link, .overlay-group__summary, .capability-link")
       .forEach((el) => {
         const raw = el.dataset.sections || el.getAttribute("href") || "";
         const sections = raw.split("|").filter(Boolean).map(norm);
@@ -357,6 +357,18 @@ const sectionsAttr = (sections: string[]) => sections.join("|");
 
   .nav-link[aria-current="page"]::after {
     width: 100%;
+  }
+
+  /* Capability peers (Also from Third Eye) are not owned by the ribbon —
+     they get their own "you are here" signal inside the mega-menu/overlay so
+     /destinations/*, /ip-events/*, /production/* and signature entries match
+     their breadcrumbs. Class+attribute specificity beats both base link rules. */
+  .capability-link[aria-current="page"],
+  .capability-link[aria-current="page"] span {
+    color: #c5a059;
+  }
+  .capability-link[aria-current="page"] small {
+    color: rgba(197, 160, 89, 0.7);
   }
 
   /* ---- Our Services mega-menu ---- */

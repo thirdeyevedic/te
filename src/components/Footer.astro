@@ -88,6 +88,20 @@ const year = new Date().getFullYear();
     }
   }
 
+  /* At 320px the two 1fr tracks cannot shrink below the min-content of the
+     email (203px) and Services nav (194px), so the grid would need ~320px
+     inside a 280px container and overflow. Collapse to one column only at
+     very narrow widths; 360px+ keeps the byte-identical two-column layout. */
+  @media (max-width: 21.875em) {
+    .footer__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem 0;
+    }
+    .footer a {
+      overflow-wrap: anywhere;
+    }
+  }
+
   @media (min-width: 56em) {
     .footer__grid {
       grid-template-columns: 2fr 1.4fr 1fr 1fr 1fr;
