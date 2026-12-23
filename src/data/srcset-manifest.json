@@ -548,6 +548,306 @@
     ],
     "w": 1365
   },
+  "/images/venues/bali/besakih.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/bali/nusa-dua.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/bali/seminyak.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/bali/ubud.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/bali/uluwatu.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/cruises/anchor-cruise.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/cruises/celebrity.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/cruises/norwegian.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/cruises/royal-caribbean.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/cruises/silversea.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/italy/amalfi-coast.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/italy/lake-como.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/italy/rome.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/italy/tuscany.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/italy/venice.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/kyoto/arashiyama.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/kyoto/fushimi-inari.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/kyoto/gion.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/kyoto/kinkaku-ji.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/kyoto/philosopher-s-path.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/maldives/conrad-rangali.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/maldives/joali.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/maldives/reethi-rah.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/maldives/soneva-fushi.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/maldives/taj-exotica.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/switzerland/glacier-express.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/switzerland/interlaken.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/switzerland/lauterbrunnen.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/switzerland/st-moritz.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
+  "/images/venues/switzerland/zermatt.jpg": {
+    "h": 896,
+    "variants": [
+      480,
+      768,
+      800,
+      1200
+    ],
+    "w": 1593
+  },
   "/images/weddings/concepts-hero.jpg": {
     "h": 896,
     "variants": [

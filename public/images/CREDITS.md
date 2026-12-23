@@ -4,7 +4,7 @@ This site carries two kinds of imagery, and the table below records which is whi
 
 For the generated assets: no photograph of any real person, client, wedding or venue is depicted. Prompts deliberately avoid recognisable faces — where people appear they are silhouetted, seen from behind, or out of focus. They are illustrative of the *kind* of work Third Eye Events does and should not be presented as a record of past events.
 
-Generated 2026-09-24.
+Generated 2026-12-23.
 
 | Asset | Dimensions | Prompt source |
 | --- | --- | --- |
@@ -65,6 +65,36 @@ Generated 2026-09-24.
 | `images/vedic/satvik-dining-banana-leaf.jpg` | 1365×768 | client-supplied photograph |
 | `images/vedic/satvik-dining-copper.jpg` | 1365×768 | client-supplied photograph |
 | `images/vedic/satvik-dining-seasonal.jpg` | 1365×768 | client-supplied photograph |
+| `images/venues/bali/besakih.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/bali/nusa-dua.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/bali/seminyak.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/bali/ubud.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/bali/uluwatu.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/cruises/anchor-cruise.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/cruises/celebrity.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/cruises/norwegian.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/cruises/royal-caribbean.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/cruises/silversea.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/italy/amalfi-coast.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/italy/lake-como.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/italy/rome.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/italy/tuscany.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/italy/venice.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/kyoto/arashiyama.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/kyoto/fushimi-inari.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/kyoto/gion.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/kyoto/kinkaku-ji.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/kyoto/philosopher-s-path.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/maldives/conrad-rangali.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/maldives/joali.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/maldives/reethi-rah.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/maldives/soneva-fushi.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/maldives/taj-exotica.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/switzerland/glacier-express.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/switzerland/interlaken.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/switzerland/lauterbrunnen.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/switzerland/st-moritz.jpg` | 1593×896 | `scripts/cf_generate.py` |
+| `images/venues/switzerland/zermatt.jpg` | 1593×896 | `scripts/cf_generate.py` |
 | `images/weddings/concepts-hero.jpg` | 1593×896 | `scripts/cf_generate.py` |
 | `images/weddings/destination-hero.jpg` | 1593×896 | `scripts/cf_generate.py` |
 | `images/weddings/experiences-hero.jpg` | 1593×896 | client-supplied photograph (cropped from `signature/shiva-entry-hero.jpg`) |

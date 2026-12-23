@@ -790,6 +790,143 @@ PROMPTS = {
         "pieces and scattered rose petals, soft directional light",
 }
 
+# ── Venue experience heroes (30 distinct subjects) ───────────────────────────
+# Each subject is drawn from that venue's own concept, meaning and signature
+# moments in src/data/venues.ts — never from the country label. compose_prompt()
+# inherits the country's COLOR / LENS / FRAME / EXCLUDE_EXTRA via art_slot(), so
+# every venue frame shares one house style with its destination hero while
+# showing the specific ritual that makes the venue distinct.
+VENUE_PROMPTS = {
+    # Maldives
+    "venue-maldives-soneva-fushi":
+        "A simple Vedic mandapa of woven palm and white draping set between dense tropical "
+        "jungle and an empty sand shore, a brass fire vessel lit at the water's edge at "
+        "sunrise, barefoot sand paths beneath palm shade, oil lamps under a leaf canopy, "
+        "the lagoon completely still",
+    "venue-maldives-reethi-rah":
+        "A grand oceanfront ceremonial pavilion at the end of a long palm-lined avenue on a "
+        "private island, formal courtyard colonnades and a throne-framed white stage facing "
+        "open sea, dusk lanterns along the avenue, generous symmetrical scale",
+    "venue-maldives-taj-exotica":
+        "A traditional Vedic ceremony setup on a broad wooden jetty over an emerald lagoon, "
+        "low seated arrangements beneath palms with elders' seating nearest the fire, brass "
+        "haldi vessels and marigold garlands at the water's edge, calm morning light",
+    "venue-maldives-conrad-rangali":
+        "A night-time ceremonial circle lit only by candles on a quiet beach, a slender "
+        "footbridge of small lamps connecting two islands across dark still water, a brass "
+        "fire vessel at the centre, a clear sky dense with stars above",
+    "venue-maldives-joali":
+        "A sculptural white mandapa composed like a gallery installation on a private island, "
+        "commissioned abstract art forms framing the ceremony, a curated garden path of "
+        "sculpture and floral pieces leading toward the turquoise sea",
+    # Switzerland
+    "venue-switzerland-zermatt":
+        "A brass sacred fire burning beside a bank of fresh snow with a sharp alpine peak "
+        "rising behind, a small heated glass chapel glowing warmly at the edge of the snowfield, "
+        "a wooden gondola cabin suspended above the valley, fire and ice in one frame",
+    "venue-switzerland-interlaken":
+        "A modest meadow mandap of natural timber between two still blue alpine lakes, five "
+        "small ritual stations arranged along the grass, an evening fire glowing against twin "
+        "mountain peaks, a river threading the valley floor",
+    "venue-switzerland-lauterbrunnen":
+        "A quiet Vedic fire vessel on a green valley meadow directly facing a tall sheer "
+        "waterfall plunging from limestone cliffs, a line of small acoustic lamps rather than "
+        "speakers, soft morning mist rising from the falling water",
+    "venue-switzerland-glacier-express":
+        "A panoramic alpine train with warm-lit vintage carriages curving along a high mountain "
+        "ledge, a ceremonial garland and brass vessel resting on a polished carriage table "
+        "beside a wide window, snow-dusted peaks sweeping past the glass",
+    "venue-switzerland-st-moritz":
+        "An all-white floral mandap set on a snowfield before a grand alpine palace hotel, "
+        "white and silver draping, a sacred brass fire burning against ice-blue snow, crisp "
+        "winter sunlight and formal symmetry",
+    # Kyoto
+    "venue-kyoto-fushimi-inari":
+        "A long ascending pathway of vermilion torii gates through mossy cedar forest at dawn, "
+        "a single small brass fire vessel at a stone gate threshold, soft mist between the "
+        "gates, no crowd, the path receding into quiet light",
+    "venue-kyoto-arashiyama":
+        "A still unadorned ceremonial platform deep within a towering green bamboo grove, a "
+        "single low brass fire vessel on moss, filtered dawn light through dense vertical "
+        "stalks, fallen bamboo leaves, complete hush",
+    "venue-kyoto-kinkaku-ji":
+        "A golden pavilion reflected perfectly in a mirror-still pond, a minimal white "
+        "ceremonial platform aligned along the water's edge to capture the reflection, raked "
+        "gravel and moss on the far bank, dawn calm",
+    "venue-kyoto-gion":
+        "A preserved traditional Kyoto street of wooden machiya facades and glowing paper "
+        "lanterns at dusk, a small courtyard prepared with two distinct ceremonial seats "
+        "side by side, wet stone reflecting warm lantern light",
+    "venue-kyoto-philosopher-s-path":
+        "A contemplative stone canal path lined with cherry blossom trees in soft bloom, pale "
+        "petals floating on still water, a small understated ceremonial pause point of stone "
+        "and brass beside the path, quiet morning light",
+    # Italy
+    "venue-italy-lake-como":
+        "A historic lakeside villa with terraced cypress gardens above a still blue lake, a "
+        "wooden ceremonial boat approaching a stone waterfront landing, a white-draped mandap "
+        "facing the water, golden hour light on honey-gold stone",
+    "venue-italy-tuscany":
+        "An outdoor Vedic mandap of natural linen and timber set among rolling vineyard rows "
+        "at golden sunset, a long stone feast table with brass vessels under cypress trees, "
+        "warm raking light across terracotta earth",
+    "venue-italy-amalfi-coast":
+        "A cliff-edge ceremonial platform of pale stone high above a deep blue sea, a brass "
+        "fire vessel facing the open horizon, stacked terracotta cliff houses and cypress "
+        "above, bright wind-swept golden light",
+    "venue-italy-rome":
+        "A Vedic fire altar set within an ancient Roman stone colonnade, weathered travertine "
+        "arches and marble under warm late-afternoon light, timeless architecture and a "
+        "single brass vessel, no modern staging",
+    "venue-italy-venice":
+        "A gondola moored beside a waterfront ceremonial platform before a weathered Venetian "
+        "palace, soft reflections on a quiet canal, lavender dusk light, white draping and a "
+        "small brass fire vessel at the water's edge",
+    # Bali
+    "venue-bali-uluwatu":
+        "A cliff-edge Vedic mandap high above the Indian Ocean at sunset, a brass fire vessel "
+        "silhouetted against a burning vermilion sky and open sea, weathered limestone cliff, "
+        "vast unbroken horizon",
+    "venue-bali-ubud":
+        "A riverside Vedic mandap of white draping and frangipani set among emerald rice "
+        "terraces and dense jungle, a flowing river running beside the ceremonial space, "
+        "soft mist and filtered tropical light",
+    "venue-bali-besakih":
+        "An unadorned stone temple terrace on the slopes of a sacred volcanic mountain, a "
+        "single brass fire vessel and plain ceremonial vessels, Balinese split-gate stonework, "
+        "no decoration, clear morning light",
+    "venue-bali-nusa-dua":
+        "A minimalist white-linen mandap on a calm private beach, low uncluttered ceremonial "
+        "seating, frangipani and a single brass fire vessel, still turquoise water and wide "
+        "empty sky",
+    "venue-bali-seminyak":
+        "A contemporary luxury villa courtyard at dusk prepared for a ceremonial gathering, "
+        "warm amber lighting, a structured Vedic fire altar beside a clean open performance "
+        "space, modern tropical architecture",
+    # Cruises
+    "venue-cruises-anchor-cruise":
+        "A Vedic mandap of white draping and marigold garlands arranged on an open cruise ship "
+        "deck at sea, a brass fire vessel facing a deep blue ocean horizon, warm gold deck "
+        "light at dusk",
+    "venue-cruises-royal-caribbean":
+        "A grand multi-level open ship deck arranged for a large ceremonial gathering, a "
+        "white-draped mandap and brass fire vessel at its centre, warm gold lighting, vast "
+        "deep blue ocean behind",
+    "venue-cruises-norwegian":
+        "A relaxed open-deck ceremonial space aboard a modern cruise ship, informal low "
+        "seating with soft linen and simple flowers, a small brass fire vessel, warm sunset "
+        "light spreading across deep blue water",
+    "venue-cruises-celebrity":
+        "A minimalist contemporary ceremonial altar on a sleek cruise ship deck, clean "
+        "architectural lines, spacious uncluttered seating, a single brass fire vessel, calm "
+        "deep ocean and a dusk magenta sky",
+    "venue-cruises-silversea":
+        "An intimate brass fire ceremony on the deck of a small expedition cruise ship sailing "
+        "between dramatic remote coastal cliffs, deep blue water, warm gold lantern light and "
+        "a vast open sky",
+}
+PROMPTS.update(VENUE_PROMPTS)
+
 # ── Portrait cards ───────────────────────────────────────────────────────────
 # Not a crop of the wide hero — a genuinely portrait-composed frame of the same
 # subject. Cropping 3:4 out of a 16:9 source throws away 62% of the image and
@@ -838,6 +975,13 @@ CARD_PROMPTS = {
 
 # ── Workers AI plumbing ──────────────────────────────────────────────────────
 def load_token() -> str:
+    # Prefer an API token from the environment (`.env` has CLOUDFLARE_API_TOKEN
+    # with ai:write scope). The wrangler OAuth access token expires hourly and
+    # its refresh token can go stale, so relying on it alone breaks generation
+    # even when a valid API token is available.
+    env_tok = os.environ.get("CLOUDFLARE_API_TOKEN")
+    if env_tok:
+        return env_tok
     if not os.path.exists(WRANGLER_CFG):
         sys.exit(f"wrangler config not found at {WRANGLER_CFG} — run `npx wrangler login`")
     with open(WRANGLER_CFG, "rb") as fh:
@@ -883,6 +1027,21 @@ def multipart(fields: dict) -> tuple[bytes, str]:
     return b"".join(chunks), f"multipart/form-data; boundary={boundary}"
 
 
+def art_slot(base_slot: str) -> str:
+    """Resolve the art-direction key for a slot.
+
+    Venue slots (`venue-<country>-<slug>`) inherit their country's colour, lens,
+    frame and exclusion entries from `dest-<country>`. That keeps all 30 venue
+    frames in the same palette and optical family as their destination hero —
+    one commissioned shoot, not 30 unrelated stock picks — while each subject
+    stays specific to its own venue copy.
+    """
+    if base_slot.startswith("venue-"):
+        country = base_slot.split("-", 2)[1]
+        return f"dest-{country}"
+    return base_slot
+
+
 def compose_prompt(slot: str, subject: str, is_card: bool = False) -> str:
     """Assemble the final prompt from its independent layers.
 
@@ -898,6 +1057,7 @@ def compose_prompt(slot: str, subject: str, is_card: bool = False) -> str:
     # A card is the portrait sibling of a hero, so it reads the hero's colour and
     # exclusion entries rather than carrying duplicates of its own.
     base_slot = slot[5:] if slot.startswith("card-") else slot
+    art = art_slot(base_slot)
     parts = [subject.strip()]
 
     # 1 — optics and composition
@@ -908,19 +1068,19 @@ def compose_prompt(slot: str, subject: str, is_card: bool = False) -> str:
         parts.append("50mm cinematic lens")
         parts.append(CARD_FRAME)
     else:
-        parts.append(LENS.get(base_slot, DEFAULT_LENS))
-        parts.append(FRAME.get(base_slot, DEFAULT_FRAME))
+        parts.append(LENS.get(art, DEFAULT_LENS))
+        parts.append(FRAME.get(art, DEFAULT_FRAME))
         parts.append(SCRIM_BASE)
 
     # 2 — the dominant hue story for this slot
-    parts.append(COLOR.get(base_slot, DEFAULT_COLOR))
+    parts.append(COLOR.get(art, DEFAULT_COLOR))
 
     # 3 — restraint, then the shared look, then the face policy
     excl = [EXCLUDE]
     if any(h in subject.lower() for h in FLORAL_HINTS):
         excl.append(FLORAL_EXCLUDE)
-    if base_slot in EXCLUDE_EXTRA:
-        excl.append(EXCLUDE_EXTRA[base_slot])
+    if art in EXCLUDE_EXTRA:
+        excl.append(EXCLUDE_EXTRA[art])
     parts += [", ".join(excl), HOUSE.strip(", "), NO_FACES.strip(", ")]
     return ", ".join(p for p in parts if p)
 

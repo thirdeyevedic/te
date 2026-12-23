@@ -778,3 +778,51 @@ CARD_DERIVATIONS = [
 
 CARD_ASPECT = (3, 4)
 CARD_WIDTH = 900
+
+# ── Venue experience heroes (30 self-contained slots) ────────────────────────
+# Each venue page used to inherit its country's hero, so 5–6 venue pages per
+# country showed the identical photograph. These 30 slots give every venue its
+# own frame while inheriting the country's colour/lens/frame/exclusion layer in
+# cf_generate.py (art_slot), so the set still reads as one commissioned shoot.
+# `context` is the venue's own concept + meaning from src/data/venues.ts.
+VENUE_SLOTS = [
+    ("maldives", "soneva-fushi", "Prakriti Vivaah — union within nature; jungle meets lagoon, sunrise sankalp over water"),
+    ("maldives", "reethi-rah", "Rajsi Vivaah — royal wedding; palm avenues, formal courtyards, throne-framed sunset ceremony"),
+    ("maldives", "taj-exotica", "Parampara Vivaah — tradition on an emerald lagoon; haldi by the water, jetty baraat"),
+    ("maldives", "conrad-rangali", "Nakshatra Vivaah — cosmic timing; candlelit footbridge, midnight pheras under constellations"),
+    ("maldives", "joali", "Adhyatmik Aesthetics Vivaah — spirituality as art; sculptural mandapa, curated island exhibition"),
+    ("switzerland", "zermatt", "Agni-Him Vivaah — fire and ice; sacred fire beside snow beneath the Matterhorn"),
+    ("switzerland", "interlaken", "Panch Tatva Vivaah — five elements; meadow mandap between two lakes and twin peaks"),
+    ("switzerland", "lauterbrunnen", "Shanti Vivaah — peace; waterfall-backdrop pheras, acoustic shehnai, silent meadow"),
+    ("switzerland", "glacier-express", "Jeevan Yatra Vivaah — life's journey; panoramic alpine rail, garland exchange at windows"),
+    ("switzerland", "st-moritz", "Shwet Rajsi Vivaah — white royal wedding; white floral mandap, sacred fire in snow"),
+    ("kyoto", "fushimi-inari", "Marg Darshan Vivaah — path-aligned; ascent through vermilion torii gates at dawn"),
+    ("kyoto", "arashiyama", "Maun Vivaah — silent sacred union; still ceremonial clearing deep in bamboo"),
+    ("kyoto", "kinkaku-ji", "Chintan Vivaah — reflective union; golden pavilion mirrored in still water"),
+    ("kyoto", "gion", "Parampara Sangam Vivaah — cultural fusion; machiya street and paper lanterns at dusk"),
+    ("kyoto", "philosopher-s-path", "Sakshi Vivaah — witness conscious; contemplative canal path lined with cherry blossom"),
+    ("italy", "lake-como", "Vansh Parampara Vivaah — legacy; historic villa, boat arrival, lakeside mandap"),
+    ("italy", "tuscany", "Sahaj Vivaah — effortless natural union; outdoor mandap among vineyards at golden hour"),
+    ("italy", "amalfi-coast", "Samudra Sakshi Vivaah — ocean witness; cliff-edge platform above the sea"),
+    ("italy", "rome", "Sanatan Vivaah — eternal union; fire altar within ancient Roman stone colonnade"),
+    ("italy", "venice", "Swapna Vivaah — dreamlike; gondola and waterfront platform before a palace at dusk"),
+    ("bali", "uluwatu", "Anant Sakshi Vivaah — infinity witness; cliff-edge mandap at fiery sunset"),
+    ("bali", "ubud", "Vanam Vivaah — forest sacred union; riverside mandap among rice terraces and jungle"),
+    ("bali", "besakih", "Shuddh Sanskar Vivaah — pure ritual; unadorned stone terrace on a sacred volcano"),
+    ("bali", "nusa-dua", "Shanti Vivaah — peaceful luxury; minimalist white-linen mandap on a private beach"),
+    ("bali", "seminyak", "Utsav Vivaah — celebration with consciousness; contemporary villa courtyard at dusk"),
+    ("cruises", "anchor-cruise", "Vivaah Yatra — sacred journey; open-deck Vedic mandap facing the ocean horizon"),
+    ("cruises", "royal-caribbean", "Vishwa Vivaah — global union; grand multi-level deck ceremony at sea"),
+    ("cruises", "norwegian", "Mukt Vivaah — free-spirited; relaxed open-deck ceremony in warm sunset light"),
+    ("cruises", "celebrity", "Chaitanya Vivaah — conscious luxury; minimalist altar on a sleek deck"),
+    ("cruises", "silversea", "Anveshan Vivaah — exploration; intimate fire ceremony on an expedition ship"),
+]
+
+for _country, _slug, _context in VENUE_SLOTS:
+    MANIFEST.append(dict(
+        slot=f"venue-{_country}-{_slug}",
+        context=_context,
+        out=f"images/venues/{_country}/{_slug}.jpg",
+        aspect=(16, 9),
+        width=1600,
+    ))

@@ -1,7 +1,9 @@
 # Imagery — Third Eye Events
 
-**All imagery on this site is AI-generated.** Nothing here is a placeholder, and
-nothing here is a photograph of a real event, venue, couple or person.
+**The imagery on this site is illustrative: AI-generated examples plus
+client-supplied photographs.** Nothing here is a record of a real event, venue,
+couple or person. See `CREDITS.md` for the exact provenance of every asset —
+which are generated examples and which are client-supplied photographs.
 
 ## How the assets are organised
 
@@ -24,10 +26,13 @@ public/images/
   CREDITS.md                  provenance for every asset
 ```
 
-Venue pages reuse their destination's hero, so 37 venue pages inherit imagery
-without 37 more files.
+Each of the 30 venue pages has its own generated hero under
+`destinations/<country>/<venue>.jpg` (a `venue-<country>-<slug>` slot), composed
+from that venue's concept and inheriting its country's colour/lens/frame so the
+set reads as one commissioned shoot. Venue related-cards reuse the sibling
+venue's hero.
 
-## Why generated, not sourced
+## Why generated examples, not sourced stock
 
 The previous set came from Wikimedia Commons — licence-clean and free, but
 Commons is a keyword index rather than a visual search. The picks were routinely
@@ -36,25 +41,32 @@ Chaplin still for Feature Films, an anti-Putin rally in Moscow for Political &
 Public, a Canon lens product shot for Branded Content. See
 `scripts/IMAGE_RULESET.md` for the full post-mortem.
 
-Generation replaces that with art direction we control.
+Generation replaces that with art direction we control. These are illustrative
+examples for design review and owner sign-off, to be replaced by real event
+photography as it becomes available — drop a commissioned photo over any path
+at the same aspect ratio and the layout holds (see "Replacing an image" below).
 
 ## How the set is made
 
 Two scripts, run in order:
 
 ```bash
-python scripts/cf_generate.py     # 56 prompts -> /tmp/imgwork/gen/
+python scripts/cf_generate.py     # all slots (incl. 30 venue heroes) -> /tmp/imgwork/gen/
 python scripts/apply_generated.py # crop, resize, compress -> public/, credits
+python scripts/make-responsive.py # @480/@768/@800/@1200 variants + srcset manifest
 ```
 
 `cf_generate.py` calls Cloudflare Workers AI directly (`flux-2-klein-4b`) using
-the OAuth token `wrangler login` already stored. No API key, no per-image cost —
-Workers AI includes 10,000 Neurons/day free, which is roughly 60–75 images.
+`CLOUDFLARE_API_TOKEN` from `.env` (falling back to the `wrangler login` OAuth
+token). No per-image cost — Workers AI includes 10,000 Neurons/day free, which
+is roughly 60–75 images.
 
 Each prompt is written from the page copy it sits beside, not from a category
 label — read the docstring in `cf_generate.py` for why that distinction is the
-whole point. Every prompt shares one house style so 56 separate generations read
-as a single commissioned shoot.
+whole point. Every prompt shares one house style so all generations read as a
+single commissioned shoot. Venue slots inherit their country's colour/lens/frame
+via `art_slot()`, so the 30 venue heroes stay in the same visual family as their
+destination heroes.
 
 Generation is resumable, and `--only <slot> [<slot>…]` regenerates specific
 frames:
@@ -77,8 +89,9 @@ Wide heroes are 16:9; listing cards are 3:4. Cards are composed for portrait
 rather than cropped from the hero, so replacing a destination means replacing
 two files.
 
-**If you commission real photography, remove the corresponding row from
-`CREDITS.md`.** That file is the disclosure record.
+**If you commission real photography, change the corresponding row in
+`CREDITS.md` to `client-supplied photograph`.** That file is the disclosure
+record — generated examples must stay disclosed as generated until replaced.
 
 ## Disclosure
 

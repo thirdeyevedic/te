@@ -41,7 +41,8 @@ const structuredData = [
 
 <BaseLayout title={venue.seoTitle} description={venue.metaDescription} path={`/destinations/${venue.countrySlug}/${venue.slug}`} structuredData={structuredData}>
   <PageHero
-    image={country.heroImage}
+    image={`/images/venues/${venue.countrySlug}/${venue.slug}.jpg`}
+    heroAlt={`${venue.concept} at ${venue.name} — illustrative ceremony imagery`}
     eyebrow={`${venue.countryName} · ${country.region}`}
     title={venue.name}
     statement={venue.tagline}
@@ -103,7 +104,7 @@ const structuredData = [
       {
         related.map((r) => (
           <a class="rel ph ph--imaged reveal" href={`/destinations/${r.countrySlug}/${r.slug}`}>
-            <ExperienceImage src={country.cardImage} alt={r.name} fill />
+            <ExperienceImage src={`/images/venues/${r.countrySlug}/${r.slug}.jpg`} alt={r.name} fill />
             <span class="ph__scrim" aria-hidden="true" />
             <span class="microcopy">{r.concept}</span>
             <span class="display rel__name">{r.name} →</span>
