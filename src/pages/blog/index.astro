@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import CTA from "../../components/CTA.astro";
+import { articles } from "../../data/articles";
 import { buildBreadcrumbs } from "../../utils/schema";
 
 const title = "Blog — Notes on Events, Culture & Execution | Third Eye Events";
@@ -37,6 +38,23 @@ const structuredData = [buildBreadcrumbs(crumbs)];
     </div>
   </section>
 
+  <section class="section" aria-label="Articles">
+    <div class="container">
+      <p class="eyebrow reveal">Latest notes</p>
+      <div class="rel-grid journal-grid">
+        {
+          articles.map((article, i) => (
+            <a class="rel reveal" href={`/blog/${article.slug}/`} style={`--reveal-delay: ${i * 110}ms`}>
+              <span class="microcopy">{article.track} · {article.readTime}</span>
+              <span class="display rel__label">{article.title} →</span>
+              <p class="text-muted rel__line">{article.dek}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-label="Publishing structure">
     <div class="container">
       <p class="eyebrow reveal">How the journal is organised</p>
@@ -66,9 +84,6 @@ const structuredData = [buildBreadcrumbs(crumbs)];
           <a class="link-line" href="/corporate-events/">Corporate Events</a>
         </article>
       </div>
-      <p class="text-muted measure journal-note reveal">
-        The first articles are drafted in the content stage. Topics and wording are approved before publication.
-      </p>
     </div>
   </section>
 

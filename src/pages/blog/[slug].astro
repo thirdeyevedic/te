@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CTA from "../../components/CTA.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import { articles } from "../../data/articles";
+import { ORG_ID } from "../../data/site";
+import { buildBreadcrumbs } from "../../utils/schema";
+
+export function getStaticPaths() {
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props as { article: (typeof articles)[number] };
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Blog", href: "/blog/" },
+  { label: article.title },
+];
+
+const structuredData = [
+  buildBreadcrumbs(crumbs),
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.dek,
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: `https://thirdeyeevents.com/blog/${article.slug}/`,
+  },
+];
+---
+
+<BaseLayout title={`${article.title} | Third Eye Events`} description={article.dek} path={`/blog/${article.slug}/`} structuredData={structuredData}>
+  <PageHero
+    image={article.heroImage}
+    heroAlt={article.heroAlt}
+    eyebrow={`${article.track} · ${article.readTime}`}
+    title={article.title}
+    statement={article.dek}
+    breadcrumbs={crumbs}
+  />
+
+  <article>
+    {
+      article.sections.map((section, i) => (
+        <section class="section section--compact">
+          <div class="container">
+            <div class="prose measure reveal" style={`--reveal-delay: ${i * 60}ms`}>
+              <h2 class="display">{section.heading}</h2>
+              {section.paragraphs.map((p) => (
+                <p class="text-muted">{p}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </article>
+
+  <FaqSection items={article.faq} title="Questions" />
+
+  <section class="section related" aria-label="Related reading">
+    <div class="container">
+      <p class="eyebrow reveal">Continue reading</p>
+      <div class="rel-grid">
+        {article.related.map((item, i) => (
+          <a class="rel reveal" href={item.href} style={`--reveal-delay: ${i * 70}ms`}>
+            <span class="microcopy">{item.note}</span>
+            <span class="display rel__label">{item.label} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA title="Start a Conversation" line="Tell us what you are planning. We will take it from there." />
+</BaseLayout>
+
+<style>
+  .prose {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .prose h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.2;
+  }
+  .prose p {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .rel-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 56em) {
+    .rel-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .rel {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-standard) ease;
+  }
+  .rel:hover {
+    border-color: var(--color-gold);
+  }
+  .rel__label {
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  }
+</style>
