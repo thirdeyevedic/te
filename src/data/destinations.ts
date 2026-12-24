@@ -64,7 +64,7 @@ export const destinations: Destination[] = [
     bestFor: ["Intimate guest lists", "Sunrise rituals", "Private-island takeovers"],
     seoTitle: "Maldives Destination Weddings | Third Eye Events",
     metaDescription:
-      "Vedic destination weddings across Maldives private islands — Soneva Fushi, One&Only Reethi Rah, Taj Exotica, Conrad Rangali and Joali, each designed around a distinct Sanskrit wedding concept.",
+      "Vedic weddings on Maldives private islands — Soneva Fushi, Reethi Rah, Taj Exotica, Conrad Rangali and Joali, each with its own Sanskrit concept.",
   },
   {
     slug: "switzerland",
@@ -91,9 +91,9 @@ export const destinations: Destination[] = [
     idealAudience:
       "Couples drawn to elemental contrast — warmth of ritual inside vast cold landscapes.",
     bestFor: ["Elemental drama", "Alpine privacy", "Rail journeys"],
-    seoTitle: "Switzerland Destination Weddings — Zermatt, Interlaken | Third Eye Events",
+    seoTitle: "Switzerland Destination Weddings | Third Eye Events",
     metaDescription:
-      "Agni-Him weddings beneath the Matterhorn, Panch Tatva ceremonies in Interlaken and vows aboard the Glacier Express — Swiss alpine weddings designed by Third Eye Events.",
+      "Agni-Him weddings beneath the Matterhorn, Panch Tatva ceremonies in Interlaken and vows aboard the Glacier Express.",
   },
   {
     slug: "kyoto",
@@ -149,7 +149,7 @@ export const destinations: Destination[] = [
     idealAudience:
       "Couples blending Indian tradition with European romance.",
     bestFor: ["Villa weddings", "Lakeside pheras", "Multi-day celebrations"],
-    seoTitle: "Italy Destination Weddings — Lake Como, Tuscany, Amalfi | Third Eye Events",
+    seoTitle: "Italy Destination Weddings | Third Eye Events",
     metaDescription:
       "Vedic weddings across Italy — Lake Como villas, Tuscany estates and Amalfi cliffs — where Indian tradition meets Mediterranean beauty. By Third Eye Events.",
   },
@@ -178,9 +178,9 @@ export const destinations: Destination[] = [
     idealAudience:
       "Couples wanting spiritual atmosphere with tropical ease and value.",
     bestFor: ["Cliff ceremonies", "Spiritual resonance", "Tropical luxury"],
-    seoTitle: "Bali Destination Weddings — Uluwatu, Ubud | Third Eye Events",
+    seoTitle: "Bali Destination Weddings | Third Eye Events",
     metaDescription:
-      "Destination weddings in Bali — Uluwatu cliffs, Ubud jungle and Besakih temple surroundings — Vedic ceremony within the island of the gods. By Third Eye Events.",
+      "Destination weddings in Bali — Uluwatu cliffs, Ubud jungle and Besakih temple surroundings — Vedic ceremony within the island of the gods.",
   },
   {
     slug: "cruises",

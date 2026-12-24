@@ -7,7 +7,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     sitemap({
-      filter: (page) => !/\/(privacy|terms|sitemap)\/?$/.test(page),
+      filter: (page) => !/\/(admin|privacy|terms|sitemap)\/?$/.test(page),
       /* `SitemapItem['changefreq']` is the `EnumChangefreq` enum, not a string
          union — `'monthly'` and friends are rejected by the checker even though
          they are exactly what gets emitted. Use the members the integration

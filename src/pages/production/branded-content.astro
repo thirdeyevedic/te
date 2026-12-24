@@ -8,7 +8,7 @@ import { ORG_ID } from "../../data/site";
 
 const svc = productionServices.find((s) => s.id === "branded-content")!;
 
-const title = `${svc.name} — Production Facilitation by Third Eye Events | Third Eye Events`;
+const title = `${svc.name} — Production Facilitation | Third Eye Events`;
 const description =
   "Branded content production facilitation by Third Eye Events — brand alignment, quality control. The brand's voice, protected frame by frame.";
 
@@ -32,6 +32,8 @@ const structuredData = [
     detail={svc.detail}
     capabilities={svc.capabilities}
     process={svc.process}
+    planningHeading={svc.planningHeading}
+    planning={svc.planning}
     faq={svc.faq}
   />
 

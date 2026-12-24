@@ -17,9 +17,12 @@ interface Props {
   capabilities?: string[];
   meta?: { label: string; value: string }[];
   process: Step[];
+  /** Distinct, format-specific planning section. */
+  planningHeading?: string;
+  planning?: string[];
   faq: Faq[];
 }
-const { detail, capabilities, meta, process, faq } = Astro.props;
+const { detail, capabilities, meta, process, planningHeading, planning = [], faq } = Astro.props;
 ---
 
 <section class="section section--compact">
@@ -60,6 +63,19 @@ const { detail, capabilities, meta, process, faq } = Astro.props;
     </ol>
   </div>
 </section>
+
+{planning.length > 0 && (
+  <section class="section section--compact">
+    <div class="container">
+      <p class="eyebrow reveal">{planningHeading ?? "Planning this format"}</p>
+      <div class="planning__body">
+        {planning.map((paragraph, i) => (
+          <p class="statement measure reveal" style={`--reveal-delay: ${i * 100}ms`}>{paragraph}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
 
 <section class="section section--compact">
   <div class="container">
@@ -134,6 +150,11 @@ const { detail, capabilities, meta, process, faq } = Astro.props;
     gap: 0.5rem;
     padding-block: 1rem;
     border-top: 1px solid var(--line);
+  }
+  .planning__body {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
   }
   .faq {
     margin-top: 2rem;

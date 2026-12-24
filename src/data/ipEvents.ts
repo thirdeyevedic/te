@@ -29,6 +29,10 @@ export interface IPEventCategory {
   detail: string;
   /** How an edition of this format is designed and staged. */
   process: IPStep[];
+  /** Distinct, format-specific planning heading. */
+  planningHeading: string;
+  /** Two format-specific planning / edition paragraphs. */
+  planning: string[];
   /** Genuine questions partners ask about the format. */
   faq: IPFaq[];
   /** Wide hero imagery — public/ URL */
@@ -69,6 +73,11 @@ export const ipEvents: IPEventCategory[] = [
         title: "Show operations",
         text: "A central operations desk manages visitor flow, safety, programming and daily close-out through the run of the exhibition.",
       },
+    ],
+    planningHeading: "Designing the floor as a whole",
+    planning: [
+      "An exhibition succeeds on circulation as much as on content. We map arrival, main aisles, feature zones and quiet corners before any booth is drawn, so visitors move naturally through the hall and exhibitors get the dwell and visibility they were promised.",
+      "Move-in, power, compliance and signage are planned as one schedule with the venue and participants. A central operations desk holds the floor through the run of the show, resolving wayfinding, safety and programme changes before they reach the visitor.",
     ],
     faq: [
       {
@@ -122,6 +131,11 @@ export const ipEvents: IPEventCategory[] = [
         text: "A full run of show confirms every cue, and one show caller holds the rhythm live.",
       },
     ],
+    planningHeading: "Giving recognition its weight",
+    planning: [
+      "An awards format is judged by its discipline: clear categories, credible citations and a running order that earns its climaxes. We script the evening around those standards, then align staging, reveals and presenter choreography so each honour lands with the room.",
+      "Protocol, seating, green room and camera coverage are planned together with the show file. A full rehearsal confirms every cue, and one show caller holds the rhythm live so the ceremony feels effortless without leaving anything to chance.",
+    ],
     faq: [
       {
         question: "How is an owned awards format different from producing a client's awards night?",
@@ -173,6 +187,11 @@ export const ipEvents: IPEventCategory[] = [
         title: "Edition and touring model",
         text: "The format is documented as a repeatable kit so it can scale to new cities or vertical editions per product class.",
       },
+    ],
+    planningHeading: "Curating a platform that can travel",
+    planning: [
+      "A product showcase built on curation needs a clear editorial spine. We define selection criteria, category structure and the story around each maker so the display reads as a curated platform rather than a row of stalls.",
+      "Display architecture, lighting, demonstrations and public programming are documented as a repeatable kit. That lets the same standard hold when the format moves to another city or narrows into a vertical edition for a single product class.",
     ],
     faq: [
       {
@@ -226,6 +245,11 @@ export const ipEvents: IPEventCategory[] = [
         text: "A central operations plan runs each fixture and tracks the season's schedule, results and partner deliverables.",
       },
     ],
+    planningHeading: "Designing a season, not one match",
+    planning: [
+      "A league's experience stretches across a calendar. We design the fixture structure, venue rhythm and fan journey together, so a match day feels coherent from parking and entry through the last whistle, and the season builds toward something worth following.",
+      "Broadcast positions, sponsor inventory and hospitality are mapped into the same plan from the start. The operations template documents scheduling, officials and partner deliverables so a city edition can expand without reinventing its machinery.",
+    ],
     faq: [
       {
         question: "Do you design the sporting format itself or only the event production?",
@@ -277,6 +301,11 @@ export const ipEvents: IPEventCategory[] = [
         title: "Show calling",
         text: "A single show caller runs the cue sequence so every exit, light change and music beat lands together.",
       },
+    ],
+    planningHeading: "Choreographing the show",
+    planning: [
+      "A runway show is measured in seconds and frames. We build the walk pattern, entries, turns and exits around the collection's mood, then rehearse the cast until the pacing, light changes and music beats land as one sequence.",
+      "Casting, fittings, backstage flow and seating are timed to a tight show clock, with camera positions planned alongside the runway geometry. One show caller holds the cue sequence so the show plays cleanly for both the room and the lens.",
     ],
     faq: [
       {
@@ -330,6 +359,11 @@ export const ipEvents: IPEventCategory[] = [
         text: "A unified command structure coordinates stage, floor, safety and logistics through arrival, programme and dispersal.",
       },
     ],
+    planningHeading: "Scale before spectacle",
+    planning: [
+      "For large public gatherings, everything the audience notices depends on what they never see. We assess the site, access routes, capacity and emergency egress first, then draw crowd zones, gates and stage structures to move people safely and keep the message clear.",
+      "Permissions, medical, security and protocol teams work from one command plan with defined roles and briefings. The programme is built inside that framework, so arrival, address and dispersal stay controlled even at constituency or state scale.",
+    ],
     faq: [
       {
         question: "What is the primary concern in a large public gathering?",
@@ -382,6 +416,11 @@ export const ipEvents: IPEventCategory[] = [
         text: "A calm operations team supports the institution through arrival, programme and dispersal, keeping the atmosphere reverent.",
       },
     ],
+    planningHeading: "Serving the gathering, not the stage",
+    planning: [
+      "A reverent gathering is shaped by the tradition it belongs to. We work with the organising institution on ritual sequence, language, seating and conduct, then design sound and sightlines so a large congregation can hear and participate without distraction.",
+      "Processions, offerings, prasad and volunteer movement are choreographed as seva rather than spectacle. A calm operations team supports arrival, programme and dispersal, and the production template is built to travel across venues or temple circuits.",
+    ],
     faq: [
       {
         question: "How do you keep a large spiritual gathering reverent rather than theatrical?",
@@ -433,6 +472,11 @@ export const ipEvents: IPEventCategory[] = [
         title: "Live show control",
         text: "One show caller and a unified command coordinate the booth, stage, backstage and floor through the entire performance.",
       },
+    ],
+    planningHeading: "From doors to encore",
+    planning: [
+      "A concert is an environment built and sustained across the night. We align stage architecture, sound, lighting and artist logistics under one plan, with redundancy on critical systems so a technical fault never becomes a show-stopping moment.",
+      "Entry, crowd flow, concessions and medical posts are designed for the venue's real capacity, and one show caller coordinates the booth, stage, backstage and floor. The technical package is documented as a repeatable rider for touring editions.",
     ],
     faq: [
       {

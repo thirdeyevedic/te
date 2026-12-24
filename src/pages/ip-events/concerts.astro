@@ -7,7 +7,7 @@ import { ipEvents } from "../../data/ipEvents";
 
 const ip = ipEvents.find((e) => e.id === "concerts")!;
 
-const title = `${ip.name} — Owned IP Events by Third Eye Events | Third Eye Events`;
+const title = `${ip.name} — Owned IP Events | Third Eye Events`;
 const description =
   "Live entertainment as total environment — stage, light, artist logistics and crowd energy managed as one instrument. Third Eye Events.";
 ---
@@ -24,6 +24,8 @@ const description =
       { label: "Scale", value: ip.scalability },
     ]}
     process={ip.process}
+    planningHeading={ip.planningHeading}
+    planning={ip.planning}
     faq={ip.faq}
   />
 

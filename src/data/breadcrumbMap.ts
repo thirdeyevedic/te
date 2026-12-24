@@ -34,6 +34,22 @@ export function breadcrumbsForPath(pathname: string): Crumb[] {
   const path = pathname.replace(/\/+$/, "") || "/";
   const parts = path.split("/").filter(Boolean);
 
+  // Bespoke capability / section pillars. Their PageHero passes explicit
+  // breadcrumbs, so this only feeds the matching BreadcrumbList schema emitted
+  // by BaseLayout — visible trails stay byte-identical.
+  if (parts.length === 1 && parts[0] === "destinations") {
+    return [HOME, { label: "Capabilities" }, { label: "Destinations" }];
+  }
+  if (parts.length === 1 && parts[0] === "production") {
+    return [HOME, { label: "Capabilities" }, { label: "Film & Content Production" }];
+  }
+  if (parts.length === 1 && parts[0] === "ip-events") {
+    return [HOME, { label: "Capabilities" }, { label: "IP Events" }];
+  }
+  if (parts[0] === "weddings" && parts[1] === "experiences" && parts.length === 2) {
+    return [HOME, { label: "Capabilities" }, { label: "Signature Entries" }];
+  }
+
   if (parts[0] === "about" && parts.length === 2) {
     return [HOME, { label: "About Us", href: "/about/" }, { label: ABOUT_LABELS[parts[1]] ?? titleCase(parts[1]) }];
   }

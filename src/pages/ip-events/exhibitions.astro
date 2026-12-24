@@ -7,9 +7,9 @@ import { ipEvents } from "../../data/ipEvents";
 
 const ip = ipEvents.find((e) => e.id === "exhibitions")!;
 
-const title = `${ip.name} — Owned IP Events by Third Eye Events | Third Eye Events`;
+const title = `${ip.name} — Owned IP Events | Third Eye Events`;
 const description =
-  "Third Eye designs exhibition worlds — flow, pacing, dwell and discovery. Industry platforms where brands and trade visitors converge in curated environments.";
+  "Third Eye designs exhibition worlds — flow, pacing, dwell and discovery, where brands and trade visitors converge in curated environments.";
 ---
 
 <BaseLayout title={title} description={description} path="/ip-events/exhibitions/">
@@ -29,6 +29,8 @@ const description =
       { label: "Scale", value: ip.scalability },
     ]}
     process={ip.process}
+    planningHeading={ip.planningHeading}
+    planning={ip.planning}
     faq={ip.faq}
   />
 

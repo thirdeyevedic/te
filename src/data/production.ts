@@ -27,6 +27,10 @@ export interface ProductionService {
   detail: string;
   /** How the studio facilitates this format, in order. */
   process: ProductionStep[];
+  /** Distinct, format-specific planning heading. */
+  planningHeading: string;
+  /** Two format-specific planning / execution paragraphs. */
+  planning: string[];
   /** Genuine questions clients ask, answered from practice. */
   faq: ProductionFaq[];
   /** Wide hero imagery — public/ URL */
@@ -63,6 +67,11 @@ export const productionServices: ProductionService[] = [
         title: "Wrap and handover",
         text: "Daily wrap, materials, vendor closes and location handovers are managed cleanly through to the final day of principal photography.",
       },
+    ],
+    planningHeading: "Holding a long shoot together",
+    planning: [
+      "A feature schedule tests infrastructure more than any single day on set. We build the shoot around continuity — location holds, travel buffers, turnaround times and a vendor chain that stays intact across weeks — so each department can work without re-solving the same logistics every morning.",
+      "We map the call sheet against permissions, weather windows and unit movement before the first day, then keep one on-ground lead accountable for the gaps between departments. Creative decisions stay with the director; our job is to make sure the schedule never collapses under its own weight.",
     ],
     faq: [
       {
@@ -112,6 +121,11 @@ export const productionServices: ProductionService[] = [
         text: "Footage handover, gear return, location close-out and vendor settlement are completed promptly after the last setup.",
       },
     ],
+    planningHeading: "Compressing without cutting corners",
+    planning: [
+      "A short film's tight window leaves little room for a late discovery. We verify locations, cast calls, props and permissions before the shoot, then sequence setups so the unit moves once rather than doubling back — protecting the director's time for performance rather than logistics.",
+      "Crew and equipment are sized to the piece, not borrowed from a long-form template. That keeps load-in fast and the day focused, with a clean handover of media, gear and location at wrap so nothing carries into the next booking.",
+    ],
     faq: [
       {
         question: "How short a turnaround can you support?",
@@ -159,6 +173,11 @@ export const productionServices: ProductionService[] = [
         title: "Daily material handover",
         text: "Footage, logs and media are backed up and handed over each day, with the next day's locations and calls already confirmed.",
       },
+    ],
+    planningHeading: "Working in real conditions",
+    planning: [
+      "Documentary days rarely follow a fixed script. We plan around people and access first — subjects' availability, travel, consent and the sensitivities of the spaces we enter — then hold a flexible frame that lets the crew follow a story without losing its schedule or its duty of care.",
+      "Local partners, translators and fixers are briefed alongside the camera team, and media is backed up and logged every evening. When conditions change, the on-ground lead re-sequences the next day quietly so the shoot keeps moving without burdening the subjects.",
     ],
     faq: [
       {
@@ -208,6 +227,11 @@ export const productionServices: ProductionService[] = [
         text: "Footage is labelled, backed up and delivered to the edit team in a consistent structure that supports the publishing calendar.",
       },
     ],
+    planningHeading: "Building a repeatable cadence",
+    planning: [
+      "Consistent publishing depends on a system, not heroics. We group formats that share a set, cast or location into batch shoot days, lock lighting and audio templates, and label media to a fixed convention so the edit team never starts from scratch.",
+      "The calendar is planned backwards from release dates, with studio blocks and crew booked ahead of demand. When a format changes or a deadline pulls forward, the batch structure absorbs the shift without turning every shoot into a fresh production.",
+    ],
     faq: [
       {
         question: "Can you support a weekly or twice-weekly publishing schedule?",
@@ -256,6 +280,11 @@ export const productionServices: ProductionService[] = [
         text: "Approved selects, raw media and usage records are organised and handed over for the brand's channels.",
       },
     ],
+    planningHeading: "Protecting the brand on set",
+    planning: [
+      "Branded shoots carry two briefs at once: the creative idea and the brand's own standards. We translate guidelines, product handling and approval chains into a shoot plan before the unit arrives, so the people on set know exactly what cannot drift.",
+      "Key looks and product details are scheduled early for review, with an on-ground lead who protects continuity and presentation while holding the clock. Approvals happen while the unit can still adjust, and selects are handed over with clear usage records.",
+    ],
     faq: [
       {
         question: "How do you handle brand approvals without stalling the shoot?",
@@ -303,6 +332,11 @@ export const productionServices: ProductionService[] = [
         title: "Wrap to deadline",
         text: "Media handover, location restoration and vendor close-out are completed immediately so the material moves to post on time.",
       },
+    ],
+    planningHeading: "One day, every department aligned",
+    planning: [
+      "An ad shoot's deadline is usually fixed before the first call is made. We resolve locations, permissions, talent, gear and art department requirements in advance, then build a minute-aware shot order that gives every department a defined place in the day.",
+      "One on-ground lead holds the schedule and absorbs last-minute changes so the director and DOP stay focused on the frame. Wrap covers media handover, location restoration and vendor close-out immediately, so material reaches post on the promised day.",
     ],
     faq: [
       {

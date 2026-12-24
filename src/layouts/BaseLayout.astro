@@ -9,7 +9,8 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import Cursor from "../components/Cursor.astro";
 import { SITE_URL, SITE_NAME, GA_MEASUREMENT_ID } from "../data/site";
-import { buildLocalBusiness } from "../utils/schema";
+import { breadcrumbsForPath } from "../data/breadcrumbMap";
+import { buildLocalBusiness, buildBreadcrumbs } from "../utils/schema";
 
 interface Props {
   title: string;
@@ -79,6 +80,19 @@ const webPage = {
   about: { "@id": `${site}#organization` },
   inLanguage: "en-IN",
 };
+
+/* Bespoke pages render a visible breadcrumb trail through PageHero's
+   breadcrumbsForPath fallback but predate the shared contract, so they never
+   emitted the matching BreadcrumbList. Derive it here only when a trail exists
+   and the page did not already supply its own schema. */
+const pageCrumbs = breadcrumbsForPath(path || Astro.url.pathname);
+const breadcrumbSchema =
+  !bare &&
+  pageCrumbs.length > 0 &&
+  !structuredData.some((block) => block["@type"] === "BreadcrumbList")
+    ? [buildBreadcrumbs(pageCrumbs, site.href)]
+    : [];
+const allStructuredData = [...structuredData, ...breadcrumbSchema];
 ---
 
 <!doctype html>
@@ -122,7 +136,7 @@ const webPage = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(website)} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(webPage)} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
-    {structuredData.map((block) => <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />)}
+    {allStructuredData.map((block) => <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />)}
 
     {cfBeaconToken && (
       <script

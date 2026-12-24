@@ -118,3 +118,18 @@ There are **3 minor real issues** (1 SEO hygiene bug, 2 SEO polish items) and **
 ## 7. Bottom line
 
 No functional bugs, no broken links or images, no accessibility or responsive failures, no fabricated content, and no provenance contradictions. The site is ready for GSC submission once the one-line `/admin/` sitemap exclusion (F1) is applied. All remaining items are optional SEO polish or owner-side launch steps.
+
+---
+
+## 8. Post-review fixes applied (2026-12-24, commit `da7f471` + follow-up)
+
+All three actionable findings have been resolved, plus the 30 venue pages and 14 production/IP detail pages were deepened:
+
+- **F1 — fixed:** `astro.config.mjs` sitemap filter now excludes `admin`; sitemap is 96 URLs with no `/admin/`.
+- **F2 — fixed:** removed the doubled brand suffix on all 14 production/IP detail titles and trimmed overlong titles/descriptions across the homepage, About pages, Contact, and destination pages. All meta descriptions are now ≤155 chars; remaining titles >60 chars are natural full venue/format names and article headlines.
+- **F3 — fixed:** `BaseLayout.astro` now emits `BreadcrumbList` automatically from `breadcrumbsForPath()` when a visible trail exists and the page did not supply its own schema; `breadcrumbMap.ts` covers the four bespoke capability/section pillars. 0 visible trails without schema, 0 duplicate schemas, 0 invalid JSON-LD.
+- **Content depth:** 30 venue pages gained unique per-venue planning prose and per-venue FAQs (`src/data/venueDepth.ts`); 6 production + 8 IP detail pages gained a distinct planning heading and 2 unique format-specific planning paragraphs each (`production.ts`, `ipEvents.ts`, `DetailContent.astro`). No invented proof, no URL changes.
+
+**Verification:** `check:all` 0 errors/0 warnings/1 hint; build 101; 0 broken internal hrefs; mobile probe 14/14 detail pages × 4 viewports clean; spacing + browser audit 14/14 clean; uiux-audit + growth-probe 15/15 clean.
+
+**Still owner-side:** photo consent (`CREDITS.md:111`), GSC sitemap submission (now safe to submit `https://thirdeyeevents.com/sitemap-index.xml`), real proof material, and a physical-device spot check.

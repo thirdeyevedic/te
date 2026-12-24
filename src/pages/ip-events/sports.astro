@@ -7,7 +7,7 @@ import { ipEvents } from "../../data/ipEvents";
 
 const ip = ipEvents.find((e) => e.id === "sports")!;
 
-const title = `${ip.name} — Owned IP Events by Third Eye Events | Third Eye Events`;
+const title = `${ip.name} — Owned IP Events | Third Eye Events`;
 const description =
   "League formats owned end to end — fixture design, venue experience, broadcast readiness and season arc. Third Eye Events.";
 ---
@@ -24,6 +24,8 @@ const description =
       { label: "Scale", value: ip.scalability },
     ]}
     process={ip.process}
+    planningHeading={ip.planningHeading}
+    planning={ip.planning}
     faq={ip.faq}
   />
 
