@@ -5,7 +5,7 @@ import PageHero from "../../../components/PageHero.astro";
 import CTA from "../../../components/CTA.astro";
 import FaqSection from "../../../components/FaqSection.astro";
 import { destinations } from "../../../data/destinations";
-import { destinationFaq } from "../../../data/destinationContent";
+import { venueDepth } from "../../../data/venueDepth";
 import { venueExperiences, getVenuesByCountry, type VenueExperience } from "../../../data/venues";
 import { ORG_ID } from "../../../data/site";
 import { buildBreadcrumbs } from "../../../utils/schema";
@@ -19,6 +19,7 @@ export function getStaticPaths() {
 
 const { venue } = Astro.props as { venue: VenueExperience };
 const country = destinations.find((d) => d.slug === venue.countrySlug)!;
+const depth = venueDepth[venue.slug];
 const related = getVenuesByCountry(venue.countrySlug).filter((v) => v.slug !== venue.slug).slice(0, 3);
 
 const crumbs = [
@@ -108,11 +109,23 @@ const structuredData = [
     </div>
   </section>
 
-  {
-    destinationFaq[venue.countrySlug] && (
-      <FaqSection items={destinationFaq[venue.countrySlug]} title="Planning this destination" />
-    )
-  }
+  <!-- Venue-specific planning -->
+  <section class="section section--compact">
+    <div class="container">
+      <p class="eyebrow reveal">Planning at {venue.name}</p>
+      <div class="planning__body">
+        {
+          depth.planning.map((paragraph, i) => (
+            <p class="statement measure reveal" style={`--reveal-delay: ${i * 100}ms`}>
+              {paragraph}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <FaqSection items={depth.faq} title="Venue planning questions" />
 
   <!-- Related venues -->
   <section class="section related atmosphere-radial" aria-label="Related venues">
@@ -180,6 +193,12 @@ const structuredData = [
   .moments .eyebrow {
     display: block;
     margin-bottom: 0.9rem;
+  }
+
+  .planning__body {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
   }
 
   /* Moments */
