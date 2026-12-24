@@ -3,7 +3,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ExperienceImage from "../../components/ExperienceImage.astro";
 import PageHero from "../../components/PageHero.astro";
 import CTA from "../../components/CTA.astro";
+import FaqSection from "../../components/FaqSection.astro";
 import { destinations } from "../../data/destinations";
+import { destinationFaq } from "../../data/destinationContent";
 import { getVenuesByCountry } from "../../data/venues";
 import { ORG_ID } from "../../data/site";
 import { buildBreadcrumbs } from "../../utils/schema";
@@ -109,6 +111,12 @@ const related = destinations.filter((x) => x.slug !== d.slug).slice(0, 3);
       <p>{d.bestFor.join(" · ")}</p>
     </div>
   </section>
+
+  {
+    destinationFaq[d.slug] && (
+      <FaqSection items={destinationFaq[d.slug]} title="Planning this destination" />
+    )
+  }
 
   <!-- Related -->
   <section class="section related atmosphere-radial" aria-label="Related worlds">

@@ -3,7 +3,9 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ExperienceImage from "../../../components/ExperienceImage.astro";
 import PageHero from "../../../components/PageHero.astro";
 import CTA from "../../../components/CTA.astro";
+import FaqSection from "../../../components/FaqSection.astro";
 import { destinations } from "../../../data/destinations";
+import { destinationFaq } from "../../../data/destinationContent";
 import { venueExperiences, getVenuesByCountry, type VenueExperience } from "../../../data/venues";
 import { ORG_ID } from "../../../data/site";
 import { buildBreadcrumbs } from "../../../utils/schema";
@@ -97,6 +99,20 @@ const structuredData = [
       </ol>
     </div>
   </section>
+
+  <!-- Best suited for -->
+  <section class="section section--compact">
+    <div class="container">
+      <p class="eyebrow reveal">Best suited for</p>
+      <p class="statement measure reveal" style="--reveal-delay: 100ms">{venue.bestFor.join(" · ")}</p>
+    </div>
+  </section>
+
+  {
+    destinationFaq[venue.countrySlug] && (
+      <FaqSection items={destinationFaq[venue.countrySlug]} title="Planning this destination" />
+    )
+  }
 
   <!-- Related venues -->
   <section class="section related atmosphere-radial" aria-label="Related venues">
