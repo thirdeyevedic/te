@@ -1,0 +1,152 @@
+---
+/**
+ * Developed editorial content for standalone detail pages (production & IP).
+ * Renders scope, working process and FAQ using the shared visual language from
+ * BlockRenderer, without changing the page's hero, related links or CTA.
+ */
+interface Step {
+  title: string;
+  text: string;
+}
+interface Faq {
+  question: string;
+  answer: string;
+}
+interface Props {
+  detail: string;
+  capabilities?: string[];
+  meta?: { label: string; value: string }[];
+  process: Step[];
+  faq: Faq[];
+}
+const { detail, capabilities, meta, process, faq } = Astro.props;
+---
+
+<section class="section section--compact">
+  <div class="container">
+    <p class="eyebrow reveal">What this covers</p>
+    <p class="statement measure reveal" style="--reveal-delay: 100ms">{detail}</p>
+    {capabilities && (
+      <ul role="list" class="covers">
+        {capabilities.map((item, i) => (
+          <li class="reveal" style={`--reveal-delay: ${i * 70}ms`}>{item}</li>
+        ))}
+      </ul>
+    )}
+    {meta && (
+      <dl class="svc-meta reveal">
+        {meta.map((m) => (
+          <div>
+            <dt>{m.label}</dt>
+            <dd>{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+  </div>
+</section>
+
+<section class="section section--compact">
+  <div class="container">
+    <p class="eyebrow reveal">How it runs</p>
+    <ol role="list" class="steps">
+      {process.map((step, i) => (
+        <li class="reveal" style={`--reveal-delay: ${i * 70}ms`}>
+          <span class="microcopy">{String(i + 1).padStart(2, "0")}</span>
+          <h2 class="display">{step.title}</h2>
+          <p class="text-muted">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--compact">
+  <div class="container">
+    <p class="eyebrow reveal">Common questions</p>
+    <div class="faq">
+      {faq.map((item, i) => (
+        <details class="reveal" style={`--reveal-delay: ${i * 60}ms`}>
+          <summary>{item.question}</summary>
+          <p class="text-muted">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .covers {
+    display: grid;
+    gap: 0;
+    margin-top: 2rem;
+  }
+  .covers li {
+    position: relative;
+    padding: 1.15rem 0 1.15rem 1.6rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-muted);
+  }
+  .covers li:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .covers li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.9em;
+    width: 0.75em;
+    height: 1px;
+    background: var(--color-gold);
+  }
+  .svc-meta {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 2.5rem;
+    max-width: 46ch;
+  }
+  .svc-meta div {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    border-top: 1px solid var(--line);
+    padding-top: 0.8rem;
+  }
+  .svc-meta dt {
+    min-width: 6.5rem;
+    color: var(--ink-faint);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .svc-meta dd {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+  .steps {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .steps li {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .faq {
+    margin-top: 2rem;
+  }
+  .faq details {
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .faq summary {
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .faq p {
+    margin-top: 0.75rem;
+  }
+</style>

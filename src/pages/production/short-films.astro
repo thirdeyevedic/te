@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import CTA from "../../components/CTA.astro";
+import DetailContent from "../../components/DetailContent.astro";
 import { productionServices } from "../../data/production";
 import { ORG_ID } from "../../data/site";
 
@@ -27,26 +28,12 @@ const structuredData = [
 <BaseLayout title={title} description={description} path="/production/short-films/" structuredData={structuredData}>
   <PageHero image={svc.heroImage} eyebrow="Production" title={svc.name} statement="Small crews. Sharp turnarounds." />
 
-  <section class="section">
-    <div class="container">
-      <p class="statement measure reveal">
-        Short-form content demands precision. Third Eye coordinates the fast-moving infrastructure
-        that lets directors shoot, wrap and deliver on tight timelines.
-      </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <h2 class="eyebrow reveal">Capabilities</h2>
-      <ul role="list" class="cap-list">
-        {svc.capabilities.map((c, i) => (
-          <li class="cap reveal" style={`--reveal-delay: ${i * 90}ms`}>{c}</li>
-        ))}
-      </ul>
-      <p class="microcopy svc__note reveal" style="--reveal-delay: 400ms">{svc.note}</p>
-    </div>
-  </section>
+  <DetailContent
+    detail={svc.detail}
+    capabilities={svc.capabilities}
+    process={svc.process}
+    faq={svc.faq}
+  />
 
   <section class="section related" aria-label="Related">
     <div class="container rel-grid">
