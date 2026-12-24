@@ -2,6 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import CTA from "../../components/CTA.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import { pillarFaq } from "../../data/pillarContent";
 import { indiaCategories } from "../../data/destinations";
 import { ORG_ID } from "../../data/site";
 
@@ -64,6 +66,7 @@ const structuredData = [
     </div>
   </section>
 
+  <FaqSection items={pillarFaq["destinations-india"]} title="Common questions" />
   <CTA title="Design Your India Wedding" line="Tell us which world your story belongs to." />
 </BaseLayout>
 

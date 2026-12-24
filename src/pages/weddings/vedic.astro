@@ -3,6 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ExperienceImage from "../../components/ExperienceImage.astro";
 import PageHero from "../../components/PageHero.astro";
 import CTA from "../../components/CTA.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import { pillarFaq } from "../../data/pillarContent";
 import { ORG_ID } from "../../data/site";
 
 const title = "Vedic Wedding Planner in India | Third Eye Events";
@@ -168,6 +170,7 @@ const ritualEntities = [
     </div>
   </section>
 
+  <FaqSection items={pillarFaq["weddings-vedic"]} title="Common questions" />
   <CTA />
 
   <style>

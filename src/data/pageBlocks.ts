@@ -8,6 +8,7 @@
 
 import { secondaryLinks, serviceCategories } from "./serviceStructure";
 import { clusterContent } from "./clusterContent";
+import { pillarFaq } from "./pillarContent";
 import { studioProofFacts } from "./founder";
 import { destinations } from "./destinations";
 import { ipEvents } from "./ipEvents";
@@ -251,6 +252,14 @@ export function buildCategoryContract(category: ServiceCategory): PageContract {
     });
   }
 
+  if (pillarFaq[category.id]?.length) {
+    blocks.push({
+      type: "faq",
+      title: "Common questions",
+      items: pillarFaq[category.id],
+    });
+  }
+
   blocks.push({
     type: "related",
     title: "Other event categories",
@@ -388,6 +397,7 @@ export function buildProductionContract(): PageContract {
           "From the first scout to the final wrap — every link coordinated under one accountable command.",
         items: productionNetwork,
       },
+      { type: "faq", title: "Common questions", items: pillarFaq.production },
       {
         type: "related",
         title: "Where this capability is used",
@@ -471,6 +481,7 @@ export function buildDestinationsContract(): PageContract {
             },
           ]
         : []),
+      { type: "faq", title: "Common questions", items: pillarFaq.destinations },
       {
         type: "related",
         title: "Plan a destination wedding",
@@ -546,6 +557,7 @@ export function buildIpEventsContract(): PageContract {
           ],
         })),
       },
+      { type: "faq", title: "Common questions", items: pillarFaq["ip-events"] },
       capabilityRelatedBlock("/ip-events/"),
     ],
     cta: {

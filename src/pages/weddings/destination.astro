@@ -4,6 +4,8 @@ import ExperienceImage from "../../components/ExperienceImage.astro";
 import PageHero from "../../components/PageHero.astro";
 import HorizontalScroller from "../../components/HorizontalScroller.astro";
 import CTA from "../../components/CTA.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import { pillarFaq } from "../../data/pillarContent";
 import { destinations, indiaCategories } from "../../data/destinations";
 import { getVenuesByCountry } from "../../data/venues";
 
@@ -75,6 +77,7 @@ const description =
     </div>
   </section>
 
+  <FaqSection items={pillarFaq["weddings-destination"]} title="Common questions" />
   <CTA />
 
   <style>

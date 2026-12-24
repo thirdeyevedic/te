@@ -1,0 +1,43 @@
+---
+/** Standalone FAQ section for bespoke pages using the shared visual language. */
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+interface Props {
+  items: FaqItem[];
+  title?: string;
+}
+const { items, title = "Common questions" } = Astro.props;
+---
+
+<section class="section section--compact">
+  <div class="container">
+    <p class="eyebrow reveal">{title}</p>
+    <div class="faq">
+      {items.map((item, i) => (
+        <details class="reveal" style={`--reveal-delay: ${i * 60}ms`}>
+          <summary>{item.question}</summary>
+          <p class="text-muted">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    margin-top: 2rem;
+  }
+  .faq details {
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .faq summary {
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .faq p {
+    margin-top: 0.75rem;
+  }
+</style>
