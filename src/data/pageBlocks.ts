@@ -7,6 +7,7 @@
  */
 
 import { secondaryLinks, serviceCategories } from "./serviceStructure";
+import { clusterContent } from "./clusterContent";
 import { studioProofFacts } from "./founder";
 import { destinations } from "./destinations";
 import { ipEvents } from "./ipEvents";
@@ -565,14 +566,31 @@ export function buildSubServiceContract(
   siblings: SubService[],
 ): PageContract {
   const blocks: PageBlock[] = [];
+  const content = clusterContent[service.slug];
 
-  if (service.detail || service.covers || service.meta) {
+  if (service.detail || service.covers || service.meta || content?.detail) {
     blocks.push({
       type: "scope",
       title: "What this covers",
-      detail: service.detail,
+      detail: service.detail ?? content?.detail,
       items: service.covers,
       meta: service.meta,
+    });
+  }
+
+  if (content?.process.length) {
+    blocks.push({
+      type: "process",
+      title: "How we work",
+      steps: content.process,
+    });
+  }
+
+  if (content?.faq.length) {
+    blocks.push({
+      type: "faq",
+      title: "Common questions",
+      items: content.faq,
     });
   }
 
